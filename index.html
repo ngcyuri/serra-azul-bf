@@ -3156,6 +3156,26 @@ body.sa-dark #sa-tire-form-modal .sa-tire-modal-foot{
 
     const dataService = (() => {
       const STORAGE_KEY = "serra-azul-bf-database-v3";
+      const PENDING_CREATE_KEY = "serra-azul-bf-pending-creates-v1";
+      const QUARANTINE_KEY = "serra-azul-bf-unmatched-local-backup-v1";
+      function pendingCreateIds() {
+        try { const ids=JSON.parse(localStorage.getItem(PENDING_CREATE_KEY)||"[]");return new Set(Array.isArray(ids)?ids:[]); }
+        catch (_) { return new Set(); }
+      }
+      function trackPendingCreate(id, pending) {
+        const ids=pendingCreateIds();
+        if (pending) ids.add(id); else ids.delete(id);
+        try { localStorage.setItem(PENDING_CREATE_KEY,JSON.stringify([...ids])); } catch (_) {}
+      }
+      function backupUnmatchedLocal(records) {
+        if (!records.length) return;
+        try {
+          const old=JSON.parse(localStorage.getItem(QUARANTINE_KEY)||"[]");
+          const byId=new Map((Array.isArray(old)?old:[]).map(x=>[x.__backendId,x]));
+          records.forEach(x=>byId.set(x.__backendId,x));
+          localStorage.setItem(QUARANTINE_KEY,JSON.stringify([...byId.values()]));
+        } catch (e) { console.warn("Backup local dos registros nao sincronizados falhou:",e); }
+      }
       const LEGACY_KEYS = ["serra-azul-bf-database-v2", "serra-azul-bf-database-v1", "serra-azul-purchase-cache-v2", "purchase-control-cache"];
       const TABLE = "purchase_records";
       const MAX_RECORDS = 999;
@@ -3303,28 +3323,22 @@ body.sa-dark #sa-tire-form-modal .sa-tire-modal-foot{
           const remote = await fetchRemote();
           online = true;
 
-          // Migra registros locais para a nuvem sem descartar o que o servidor ainda rejeita.
-          // Isso é importante para novos tipos de registro (por exemplo, funcionários DDS/DDI)
-          // caso o Supabase ainda não aceite esse record_type por alguma regra do banco.
-          const remoteIds = new Set(remote.map(r => r.__backendId));
-          const pendingLocal = local.filter(r => !remoteIds.has(r.__backendId));
-          const notUploaded = [];
+          // So criacoes marcadas como feitas offline podem ser importadas.
+          const remoteIds = new Set(remote.map(r=>r.__backendId));
+          const pendingIds=pendingCreateIds();
+          const missingLocal=local.filter(rec=>!remoteIds.has(rec.__backendId));
+          const pendingLocal=missingLocal.filter(rec=>pendingIds.has(rec.__backendId));
+          backupUnmatchedLocal(missingLocal.filter(rec=>!pendingIds.has(rec.__backendId)));
+          const failedUploads=[];
           for (const record of pendingLocal) {
-            try {
-              await upsertRemote(record);
-            } catch (migrationError) {
-              notUploaded.push(record);
-              console.warn('Registro mantido no dispositivo porque não foi aceito pelo Supabase:', record.record_type, migrationError);
-            }
+            try { await upsertRemote(record); trackPendingCreate(record.__backendId,false); }
+            catch(error){failedUploads.push(record);console.warn('Criacao offline pendente:',error);}
           }
-
-          const fresh = await fetchRemote();
-          const freshIds = new Set(fresh.map(r => r.__backendId));
-          const preservedLocal = notUploaded.filter(r => !freshIds.has(r.__backendId));
-          applyData([...fresh, ...preservedLocal], preservedLocal.length
-            ? '🟡 Dados locais preservados — alguns registros ainda não sincronizaram'
+          const fresh=await fetchRemote();
+          applyData([...fresh,...failedUploads],failedUploads.length
+            ? '🟡 Criacoes offline aguardando sincronizacao'
             : '🟢 Dados sincronizados na nuvem');
-          return { isOk: true, data: allData.slice(), online: true, pendingLocal: preservedLocal.length > 0 };
+          return { isOk:true,data:allData.slice(),online:true,pendingLocal:failedUploads.length>0 };
         } catch (error) {
           online = false;
           setSyncStatus("🟡 Modo local — banco online ainda não conectado", "pending", true);
@@ -3355,6 +3369,7 @@ body.sa-dark #sa-tire-form-modal .sa-tire-modal-foot{
           if (online) {
             const saved = await upsertRemote(normalized);
             allData = [...allData, saved];
+            trackPendingCreate(normalized.__backendId,false);
             persistLocal(allData);
             renderAll();
             setSyncStatus("🟢 Dados sincronizados na nuvem", "saved", false);
@@ -3369,6 +3384,7 @@ body.sa-dark #sa-tire-form-modal .sa-tire-modal-foot{
         const next = [...allData, normalized];
         if (!persistLocal(next)) return { isOk: false, error: new Error("Falha ao persistir os dados.") };
         allData = next;
+        trackPendingCreate(normalized.__backendId,true);
         renderAll();
         return { isOk: true, data: normalized };
       }
@@ -3415,8 +3431,11 @@ body.sa-dark #sa-tire-form-modal .sa-tire-modal-foot{
           return { isOk: false, error };
         }
 
+        if (!pendingCreateIds().has(id))
+          return { isOk:false,error:new Error("Sem conexao com o banco. A exclusao requer confirmacao do servidor.") };
         const next = allData.slice(); next.splice(index, 1);
         if (!persistLocal(next)) return { isOk: false, error: new Error("Falha ao persistir os dados.") };
+        trackPendingCreate(id,false);
         allData = next; renderAll();
         return { isOk: true };
       }
@@ -3426,7 +3445,13 @@ body.sa-dark #sa-tire-form-modal .sa-tire-modal-foot{
           await ensureAuth();
           const remote = await fetchRemote();
           const remoteIds = new Set(remote.map(r => r.__backendId));
-          for (const local of allData) if (!remoteIds.has(local.__backendId)) await upsertRemote(local);
+          const pendingIds=pendingCreateIds();
+          const unmatched=allData.filter(local=>!remoteIds.has(local.__backendId));
+          backupUnmatchedLocal(unmatched.filter(local=>!pendingIds.has(local.__backendId)));
+          for(const local of unmatched.filter(local=>pendingIds.has(local.__backendId))){
+            await upsertRemote(local);
+            trackPendingCreate(local.__backendId,false);
+          }
           const fresh = await fetchRemote();
           online = true; applyData(fresh);
           return { isOk: true };
