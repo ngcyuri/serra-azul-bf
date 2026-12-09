@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Serra Azul • Planejamento de Revisões | Planejamento de Revisões</title>
+<style>
+:root{color-scheme:dark;--bg:#08120e;--bg2:#101e17;--panel:#14261c;--panel2:#1b3326;--line:#31513e;--muted:#9eb8aa;--text:#edf9f0;--green:#47c986;--green2:#217b50;--warn:#ffc875;--bad:#f49c93;--radius:16px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 6% 1%,#184630 0,transparent 37%),radial-gradient(ellipse at 94% 0,#1d2f33,transparent 34%),var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:linear-gradient(#16422f,#10251c 52%,#0d1c16);border-right:1px solid var(--line);padding:26px 16px;position:sticky;top:0;height:100vh}.brand{font-size:17px;letter-spacing:-.5px;font-weight:900}.brandmark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#245a3c;color:#d3ffdf;font-size:23px;box-shadow:inset 0 1px #ffffff25}.brandline{display:flex;align-items:center;gap:12px;margin-bottom:30px}.caps{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#83d7a7}.subtitle{color:var(--muted);font-size:12px;margin-top:3px}.nav{display:grid;gap:8px}.navbtn{border:1px solid transparent;border-radius:12px;color:#cde7d6;background:transparent;text-align:left;padding:12px 14px;font-weight:700}.navbtn:hover,.navbtn.active{background:#285942a6;border-color:#356d51;color:white}.asidefoot{position:absolute;bottom:24px;left:18px;right:18px;color:#9cc7ac;font-size:11px}.dot{height:7px;width:7px;display:inline-block;background:#57d792;border-radius:50%;margin-right:8px}.main{min-width:0;padding:30px clamp(16px,3vw,44px) 60px}.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:26px}.top h1{font-size:clamp(22px,2.5vw,32px);margin:3px 0 4px;letter-spacing:-1px}.pill{border:1px solid #54835d;background:#173a29;border-radius:999px;padding:7px 11px;color:#b7edc9;font-size:11px;font-weight:800}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #456954;background:#1b3026;color:#eff9f0;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;min-height:39px}.btn:hover{filter:brightness(1.18)}.btn.primary{background:linear-gradient(140deg,#45bf80,#279360);color:#052014;border-color:#4ed38a}.btn.danger{color:#ffbbb8;border-color:#6b4445}.btn.sm{padding:6px 9px;min-height:29px}.btn.ghost{border-color:transparent;background:transparent}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:24px}.metric{background:linear-gradient(145deg,#1b3828,#112319);border:1px solid #35523d;border-radius:15px;padding:16px 18px}.metric .number{font-size:28px;font-weight:850;letter-spacing:-1px;margin-top:7px}.metric .label{font-size:11px;font-weight:750;color:var(--muted)}.metric .number.warn{color:var(--warn)}.panel{background:linear-gradient(140deg,#14291ed9,#112018e8);border:1px solid #35513e;border-radius:17px;padding:21px;margin-bottom:18px;box-shadow:0 14px 50px #0002}.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.panelhead h2{margin:0;font-size:17px}.panelhead p{margin:4px 0 0;font-size:12px;color:var(--muted)}.section{display:none}.section.active{display:block}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:11px;font-weight:800;color:#b9d8c4}input,select,textarea{width:100%;background:#0e1e16;border:1px solid #45624e;border-radius:10px;padding:10px 11px;color:#f4fff7;outline:none;min-height:40px}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #42c68824}input::placeholder{color:#7f9a88}.inlineform{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.inlineform .field{flex:1;min-width:150px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{background:#172b20;color:#c1dccc;border:1px solid #375541;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800}.tab.active{background:#27724e;color:white;border-color:#4aab75}.tablewrap{width:100%;overflow:auto;border:1px solid #355441;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:850px}th{background:#214a34;color:#cfeadb;letter-spacing:.5px;font-size:10px;text-align:left;padding:12px 13px;white-space:nowrap}td{border-top:1px solid #2b4837;padding:11px 13px;font-size:12px;vertical-align:middle}tbody tr:hover{background:#ffffff06}td strong{font-size:12px}.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.code{font-weight:850;color:#c8f4d5;white-space:nowrap}.smallnote{font-size:11px;color:#a4c0ae;margin-top:12px}.empty{padding:36px 20px;text-align:center;color:#aac6b4;border:1px dashed #456751;border-radius:13px}.empty strong{display:block;color:#effff1;font-size:15px;margin:7px 0}.smalltag{display:inline-block;border:1px solid #487958;background:#234a34;color:#c8f5d8;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800}.smalltag.warn{border-color:#94734b;color:#ffe0aa;background:#3d3022}.stockbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#13261b;border:1px solid #3f684d;border-radius:12px;padding:13px 15px;margin-top:15px}.stockbar strong{color:#dcffe7}.notice{background:#1a3426;border:1px solid #3d6c4a;padding:12px 14px;border-radius:12px;color:#c5eacf;font-size:12px;margin-bottom:18px}.notice.warn{background:#312a1c;border-color:#665238;color:#f8dca7}.listmachines{display:grid;gap:10px}.machine{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #34523e;border-radius:12px;padding:15px;background:#172e21}.machine.active{background:#224b34;border-color:#59a875}.machine strong{display:block;font-size:14px}.machine .muted{font-size:11px}.actionsmini{display:flex;gap:7px;flex-wrap:wrap}.split{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:16px}.sectiontitle{font-weight:850;font-size:13px;margin-bottom:9px}.footer{text-align:center;color:#7fa08c;font-size:11px;margin-top:26px}.printdoc{display:none}.progress{height:6px;background:#274331;border-radius:6px;overflow:hidden;margin:6px 0}.progress span{display:block;height:100%;background:#4bd18d}.money{font-weight:850;color:#ffc879}.savehint{font-size:11px;color:#a9d2b4}.modalwrap{position:fixed;inset:0;background:#000b;z-index:100;display:none;align-items:center;justify-content:center;padding:15px}.modalwrap.open{display:flex}.modal{background:#173025;border:1px solid #4a795a;border-radius:18px;padding:23px;width:min(510px,100%);box-shadow:0 22px 100px #0008}.modal h2{margin:0 0 6px;font-size:18px}.modal p{font-size:12px;color:var(--muted)}.modal .fields{grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}.modalbuttons{display:flex;justify-content:flex-end;gap:8px}.toast{position:fixed;right:22px;bottom:22px;background:#286845;border:1px solid #69d49a;color:white;padding:12px 15px;border-radius:12px;box-shadow:0 14px 40px #0008;display:none;z-index:120;font-size:12px}.toast.show{display:block}.line{height:1px;background:#3a5642;margin:18px 0}.trow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.search{max-width:350px}.debug{color:#ffccc0}input[type=number]{min-width:75px}.printhelp{display:none}@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto;padding:14px}.brandline{margin:0 0 13px}.asidefoot{position:static;margin-top:10px}.nav{display:flex;overflow-x:auto}.navbtn{white-space:nowrap}.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.main{padding:18px 13px 35px}.cards{gap:8px}.metric{padding:12px}.metric .number{font-size:22px}.fields{grid-template-columns:1fr}.modal .fields{grid-template-columns:1fr}.panel{padding:14px}}@media print{@page{size:A4 landscape;margin:9mm}body{background:#fff!important;color:#000!important;font:10pt Arial,sans-serif}.layout,.modalwrap,.toast{display:none!important}.printdoc{display:block!important}.print-sheet{page-break-after:always}.print-sheet:last-child{page-break-after:auto}.print-sheet h1{text-align:center;font-size:12pt;margin:4mm 0 5mm}.print-meta{font-size:8pt;margin-bottom:3mm;display:flex;justify-content:space-between}.print-sheet table{min-width:0!important;width:100%;border-collapse:collapse;table-layout:fixed}.print-sheet th,.print-sheet td{border:1px solid #111!important;background:#fff!important;color:#000!important;font-size:8pt!important;padding:5px!important;text-align:center!important;vertical-align:middle;height:25px;overflow-wrap:anywhere}.print-sheet th{font-weight:700}.print-sheet th:nth-child(1){width:13%}.print-sheet th:nth-child(2){width:16%}.print-sheet th:nth-child(3){width:36%}.print-sheet th:nth-child(4){width:13%}.print-sheet th:nth-child(5){width:8%}.print-sheet th:nth-child(6){width:14%}.print-foot{font-size:8pt;margin-top:4mm}.print-sign{height:28px}.printhelp{display:block}}
+
+/* ========================================================================
+   SERRA AZUL / REVISOES — BETA 2 VISUAL
+   Camada independente: preserva toda a logica, o banco local e a impressao.
+   ======================================================================== */
+:root{
+  --bg:#08120f;--bg2:#0c1c16;--panel:#10241c;--panel2:#18352a;
+  --line:#2a4b3a;--muted:#9db6a7;--text:#edf8f0;
+  --green:#57d797;--green2:#2b9b69;--radius:18px;
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Segoe UI',Arial,sans-serif;
+ background:radial-gradient(ellipse 65% 44% at 80% -15%,rgba(40,109,84,.13),transparent 88%),#08120f;
+ letter-spacing:-.005em}
+.layout{grid-template-columns:232px minmax(0,1fr);width:100%;overflow-x:clip}
+.sidebar{background:linear-gradient(165deg,#112b20,#0b1d16 57%,#0a1712);border-right:1px solid #294d3b;
+ padding:27px 14px;z-index:2}
+.brandline{align-items:flex-start;gap:11px;padding:5px 5px 24px;margin-bottom:19px;border-bottom:1px solid #ffffff12}
+.brandmark{width:40px;height:40px;flex-shrink:0;background:linear-gradient(140deg,#215c42,#183d2c);border:1px solid #4783637a;border-radius:13px;
+ font-size:20px;box-shadow:0 7px 20px #0004,inset 0 1px #ffffff17}
+.brand{font-size:16px;letter-spacing:-.4px;line-height:1.25;margin-top:5px}
+.caps{letter-spacing:1.5px;font-size:9px;color:#7ed8ac}
+.subtitle{font-size:12px;color:#9fb8a9;line-height:1.55}
+.nav{gap:5px}.navbtn{display:flex;align-items:center;min-height:44px;border:1px solid transparent;border-radius:11px;
+ font-size:12.5px;font-weight:730;color:#b9d5c4;padding:10px 13px;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.navbtn:hover{background:#214832a8;color:#effff3;transform:translateX(2px)}
+.navbtn.active{background:linear-gradient(105deg,#235841,#1a3d2e);color:white;border-color:#497e60;box-shadow:inset 3px 0 #59d496,inset 0 1px #ffffff18}
+.asidefoot{font-size:10px;line-height:1.6;border-top:1px solid #ffffff13;padding-top:18px;left:18px;right:18px}
+.main{padding:29px clamp(16px,2.8vw,39px) 52px;max-width:1800px;margin:0 auto;width:100%;min-width:0}
+.top{align-items:center;min-height:90px;padding-bottom:22px;border-bottom:1px solid #ffffff13;margin-bottom:23px}
+.top h1{font-size:clamp(25px,2.45vw,34px);line-height:1.2;font-weight:800;letter-spacing:-1.1px;margin:6px 0}
+.top .actions{align-items:center;gap:8px}
+.pill{padding:9px 13px;border-color:#416950;background:linear-gradient(140deg,#1c4b35,#102b21);color:#bff4d6;
+ box-shadow:inset 0 1px #ffffff15;font-size:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #3b604a;background:linear-gradient(145deg,#1c3629,#152820);
+ color:#e8f6ec;border-radius:10px;padding:10px 13px;font-size:11.5px;font-weight:730;line-height:1.2;min-height:38px;
+ white-space:nowrap;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.btn:hover{filter:none;transform:translateY(-1px);background:#254938;border-color:#6c9c7a;box-shadow:0 5px 18px #0002}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(125deg,#51d390,#28a66a);color:#082b1b;border-color:#70e7a5;box-shadow:0 4px 16px #1fb66a19}
+.btn.primary:hover{background:linear-gradient(125deg,#70e8aa,#3bb97c)}
+.btn.danger{color:#f4aaa7;border-color:#6d4445;background:#3325235e}
+.btn.sm{min-height:32px;padding:7px 10px;font-size:11px}
+.btn:focus-visible,.navbtn:focus-visible,.tab:focus-visible{outline:2px solid #7bebaf;outline-offset:3px}
+.panel{background:linear-gradient(150deg,#142a20 0,#0e2019 84%);border:1px solid #2e5040;border-radius:17px;
+ padding:20px;box-shadow:0 10px 28px #0000001d,inset 0 1px #ffffff07;min-width:0;margin-bottom:16px}
+.panelhead{align-items:center;margin-bottom:17px}
+.panelhead h2{font-size:17px;letter-spacing:-.35px;font-weight:780}
+.panelhead p{color:#99b8a5;font-size:11.5px;margin-top:5px}
+.panelhead .caps{margin-bottom:5px}
+.cards{gap:11px}.metric{border:1px solid #315844;border-radius:15px;background:linear-gradient(160deg,#1a3829,#11271d);padding:19px 20px}
+.metric .number{font-size:31px;line-height:1.25}.metric .label{color:#a3c7b0;font-size:10px;letter-spacing:.4px}
+.notice{border-radius:12px;border-color:#336648;background:linear-gradient(120deg,#153827,#142c20);color:#c7e7d3}
+.notice.warn{border-color:#826040;background:#342917}
+.split{grid-template-columns:minmax(220px,258px) minmax(0,1fr);gap:16px;align-items:start}
+.split > *{min-width:0}.split > .panel{padding:18px}
+#machineList{max-height:min(65vh,660px);overflow-y:auto;padding-right:2px}
+.machine{border:1px solid #355a43;background:linear-gradient(145deg,#19382a,#142c21);border-radius:12px;padding:13px 12px;
+ gap:8px;min-width:0;transition:background .16s,border-color .16s,transform .16s}
+.machine:hover{border-color:#519a70;background:#224634;transform:translateY(-1px)}
+.machine.active{border-color:#68b18a;background:linear-gradient(120deg,#275e44,#204331);box-shadow:inset 3px 0 #7cecac}
+.machine > div{min-width:0}.machine strong{font-size:13px;overflow-wrap:anywhere}
+.machine .muted{display:block;color:#a2c5ad;font-size:10px;line-height:1.55;margin-top:4px}
+#machineEditor{min-width:0;padding:20px}
+#machineEditor .panelhead h2{font-size:18px}
+#machineEditor .actions{gap:8px}
+.tablewrap{max-width:100%;overflow-x:auto;overflow-y:hidden;border:1px solid #345640;border-radius:12px;
+ scrollbar-width:thin;scrollbar-color:#457f5d transparent;background:#0e2219}
+.tablewrap table{min-width:0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+th{background:#1c4431;color:#bfe9cd;letter-spacing:.4px;font-size:9px;font-weight:810;padding:12px 9px;
+ text-transform:uppercase;border-bottom:1px solid #3a6c4d;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+td{padding:12px 9px;border-top:1px solid #264636;font-size:11px;overflow-wrap:anywhere;line-height:1.55}
+tbody tr:first-child td{border-top:0}tbody tr:nth-child(even){background:#ffffff03}
+tbody tr:hover{background:rgba(83,201,131,.075)}
+td strong{font-size:11px}td .actionsmini{display:flex;gap:5px;flex-wrap:wrap}
+.code{color:#a6eec1;font-size:11px}.num{text-align:center}
+#machineEditor th:nth-child(1){width:14%}#machineEditor th:nth-child(2){width:15%}#machineEditor th:nth-child(3){width:29%}
+#machineEditor th:nth-child(4){width:15%}#machineEditor th:nth-child(5){width:9%}#machineEditor th:nth-child(6){width:18%}
+#machineEditor .actionsmini .btn{padding:6px 8px;font-size:10px;min-height:29px;white-space:nowrap}
+#machineEditor .actionsmini{gap:5px}
+#consTable table th:nth-child(3){width:25%}
+#consTable table{min-width:720px}
+#withdrawItems table{min-width:750px}
+#exportPreview table{min-width:650px}
+.smallnote{font-size:10.5px;color:#99b9a4;line-height:1.6}
+.sectiontitle{font-size:13px}.field label{color:#b8dcca}
+input,select,textarea{background:#0b2017;border:1px solid #38634a;color:#f3fff7;border-radius:10px;min-width:0;
+ transition:box-shadow .15s,border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:#65d798;box-shadow:0 0 0 3px #39c58321}
+input::placeholder{color:#819b89}
+.modalwrap{backdrop-filter:blur(7px);background:#020c08bd}
+.modal{background:linear-gradient(150deg,#19392a,#10271d);border-color:#588568;border-radius:18px;max-height:calc(100dvh - 30px);overflow-y:auto}
+.modal h2{font-size:19px;letter-spacing:-.45px}
+.modal .fields{gap:12px}
+.modalbuttons{padding-top:9px;flex-wrap:wrap}
+.toast{border-color:#83e7a7;background:#206a46;box-shadow:0 14px 40px #0005}
+.empty{background:#ffffff02;padding:35px 18px}
+.smalltag{border-color:#49795c;background:#1a4530;color:#d3fbe1}
+.stockbar{background:#122b20;border-color:#3c7956}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#355d45;border:2px solid #10261c;border-radius:12px}
+@media(max-width:1200px){
+ .layout{grid-template-columns:205px minmax(0,1fr)}
+ .main{padding:23px 18px 46px}.split{grid-template-columns:minmax(190px,220px) minmax(0,1fr);gap:12px}
+ .panel,#machineEditor{padding:15px}#machineEditor td,#machineEditor th{padding-left:7px;padding-right:7px}
+ .top h1{font-size:27px}
+}
+@media(max-width:990px){
+ .layout{grid-template-columns:1fr}.sidebar{position:static;height:auto;padding:14px 16px}
+ .brandline{padding-bottom:12px;margin-bottom:8px}.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+ .navbtn{white-space:nowrap;flex:0 0 auto}.asidefoot{position:static;border:0;padding-top:8px;margin:0 4px}
+ .split{grid-template-columns:minmax(200px,245px) minmax(0,1fr)}
+}
+@media(max-width:740px){
+ .split{grid-template-columns:1fr}#machineList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+ #machineEditor .tablewrap table{min-width:710px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.main{padding:20px 13px 40px}
+ .panel{padding:16px}.fields{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ #machineList{grid-template-columns:1fr}.top .actions{width:100%}.top .actions .btn{flex:1}
+ .panelhead{align-items:flex-start}.fields,.modal .fields{grid-template-columns:1fr}
+ .cards{gap:8px}.metric{padding:14px}.metric .number{font-size:26px}
+}
+/* Modulo de impressao original permanece isolado dos estilos de tela. */
+@media print{
+ .layout,.modalwrap,.toast{display:none!important}
+ .printdoc{display:block!important}
+}
+
+
+/* ========================================================================
+   BETA 6 — GRAFITE PREMIUM / ESMERALDA / AMBAR
+   Somente aparencia. Todas as funcoes e o armazenamento local da Beta 2
+   continuam intactos. Verde = disponibilidade/acao; ambar = pendencia.
+   ======================================================================== */
+:root{
+ --bg:#101820;--bg2:#151f28;--panel:#1c2933;--panel2:#223540;
+ --line:#344853;--muted:#a9bbc5;--text:#f4f9fb;
+ --green:#10b981;--green2:#06966b;--warn:#f59e0b;--bad:#ef6464;
+ --radius:17px;color-scheme:dark;
+}
+body{background:radial-gradient(ellipse 62% 45% at 95% -16%,#0d73572a,transparent 85%),
+ radial-gradient(ellipse 40% 45% at 5% 9%,#27495b27,transparent 85%),#101820;
+ color:#f4f9fb;letter-spacing:0}
+.layout{grid-template-columns:232px minmax(0,1fr)}
+.sidebar{background:linear-gradient(175deg,#192933,#131f28 55%,#101a23);border-right-color:#304350}
+.brandline{border-bottom-color:#ffffff16}
+.brandmark{background:linear-gradient(140deg,#176b58,#1c4850);border-color:#458d78;color:#d5fff2}
+.caps{color:#69dcbc}
+.subtitle,.asidefoot{color:#9baebb}
+.navbtn{color:#c2d2dc;border-color:transparent}
+.navbtn:hover{background:#263d49;color:#fff}
+.navbtn.active{background:linear-gradient(110deg,#204d45,#203844);border:1px solid #348a78;
+ box-shadow:inset 3px 0 #10b981,inset 0 1px #ffffff19;color:#eafff8}
+.top{border-bottom-color:#344853;min-height:96px}
+.top h1{color:#fff;font-weight:820}
+.pill{background:#15382f;border-color:#2a7963;color:#7df0bf}
+.btn{background:linear-gradient(145deg,#293b45,#21323c);border-color:#455e6a;color:#f1f8fb}
+.btn:hover{background:#304957;border-color:#7193a2;box-shadow:0 5px 18px #0003}
+.btn.primary{background:linear-gradient(125deg,#32d49a,#10b981);border-color:#59e1b1;color:#062b21;
+ box-shadow:0 4px 16px #0abf8225}
+.btn.primary:hover{background:linear-gradient(125deg,#64e7b8,#23c996);border-color:#8af3cc}
+.btn.danger{background:#442b33a8;color:#ffb1b1;border-color:#8c515e}
+.btn.danger:hover{background:#573039;border-color:#ee868b}
+.btn:focus-visible,.navbtn:focus-visible,.tab:focus-visible{outline-color:#5ce6b5}
+.panel,#machineEditor{background:linear-gradient(150deg,#1e303a,#19262f 95%);border-color:#354e5b;
+ box-shadow:0 12px 34px #00000020,inset 0 1px #ffffff09}
+.panelhead h2{color:#f7fcfe}
+.panelhead p,.smallnote{color:#a4b9c4}
+.metric{background:linear-gradient(145deg,#263945,#1b2c36);border-color:#3b5360}
+.metric .label{color:#a8bcc7}
+.metric .number{color:#f6fbff}
+.metric .number.warn,.money{color:#ffcd70}
+.machine{background:#22343e;border-color:#3b5561}
+.machine:hover{background:#2b4450;border-color:#55978c}
+.machine.active{background:linear-gradient(100deg,#1a554a,#263e4a);border-color:#4abe9b;
+ box-shadow:inset 4px 0 #10b981,0 7px 17px #00000017}
+.machine strong{color:#f7fdff;font-size:13.5px}
+.machine .muted{color:#b4c7d0}
+.tablewrap{border-color:#39535e;background:#15232c;scrollbar-color:#446979 #15232c}
+.tablewrap th, th{background:#263e49;color:#e1f1f6;border-bottom-color:#466372;font-size:10px;letter-spacing:.45px}
+.tablewrap td,td{border-top-color:#304754;color:#e7f3f8;font-size:11.5px}
+tbody tr:nth-child(even){background:#ffffff04}
+tbody tr:hover{background:#28af8b12}
+.code{color:#5be2b4;font-size:12px;font-weight:900;letter-spacing:.1px}
+#machineEditor td:nth-child(4){color:#d7eefa;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+#machineEditor td:nth-child(5){color:#fff;font-weight:850;font-size:13px}
+#machineEditor td:nth-child(3) {font-weight:700}
+#machineEditor .actionsmini .btn{font-weight:750}
+.smalltag{background:#1a473e;border-color:#318773;color:#82f1c6}
+.smalltag.warn{background:#47341e;border-color:#a97a34;color:#ffd58b}
+.notice{background:#1e3c39;border-color:#397b70;color:#c2f3e0}
+.notice.warn{background:#433321;border-color:#976c34;color:#ffe0a5}
+.stockbar{background:#19353d;border-color:#3c7473;color:#e9f6f9}
+.stockbar strong{color:#8ef2c8}
+.tab{background:#213640;border-color:#415b67;color:#c1d6dd}
+.tab.active{background:#185d4c;border-color:#36ba92;color:#edfff8}
+input,select,textarea{background:#152630;border-color:#49636f;color:#f6fbff}
+input::placeholder{color:#93aab6}
+input:focus,select:focus,textarea:focus{border-color:#10b981;box-shadow:0 0 0 3px #10b98126}
+.field label{color:#c2d5de}
+.modalwrap{background:#050b11c4;backdrop-filter:blur(8px)}
+.modal{background:linear-gradient(155deg,#263b46,#1a2934);border-color:#50717b;color:#f7fcff}
+.toast{background:#146c55;border-color:#46dca7}
+.empty{background:#ffffff04;border-color:#4d6470;color:#b3c8d0}
+.empty strong{color:#f6fdff}
+.line{background:#38525f}
+.progress{background:#314752}
+.progress span{background:#10b981}
+.savehint{color:#8ee8c4}
+.footer{color:#859eab}
+::-webkit-scrollbar-thumb{background:#4d6978;border-color:#1b2b36}
+@media(max-width:1200px){.layout{grid-template-columns:205px minmax(0,1fr)}}
+@media(max-width:990px){.layout{grid-template-columns:1fr}}
+@media(max-width:740px){#machineEditor .tablewrap table{min-width:710px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.navbtn,.machine{transition:none!important}}
+/* A folha impressa permanece preta no branco, nunca com fundos escuros. */
+@media print{
+ body{background:#fff!important;color:#000!important}
+ .layout,.modalwrap,.toast{display:none!important}
+ .printdoc{display:block!important}
+}
+
+/* Ordem de revisão: destaque independente, sem modificar o patrimônio. */
+.machine-order{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:4px 8px;margin-right:5px;border-radius:7px;background:#163e34;color:#d5f6e6;border:1px solid #397864;font-size:0.84em;font-weight:800;line-height:1.2;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.asset-group{--group-accent:#70d8a6;--group-bg:rgba(35,105,77,.14);min-width:0;margin-bottom:12px;padding:10px;border:1px solid var(--group-bg);border-radius:12px;background:var(--group-bg)}
+.asset-group[data-kind="IMP"]{--group-accent:#f3c477;--group-bg:rgba(175,121,38,.12)}
+.asset-group[data-kind="VEC"]{--group-accent:#9bc7f6;--group-bg:rgba(75,126,190,.13)}
+.asset-group[data-kind="OUTROS"]{--group-accent:#d3d3d9;--group-bg:rgba(135,135,150,.1)}
+.asset-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 10px;color:var(--group-accent);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.asset-count{font-size:10px;letter-spacing:0;white-space:nowrap;opacity:.9}
+.asset-group-list{display:grid;gap:8px}.asset-group-list .machine{margin:0;min-width:0}.machine-order{min-width:64px}.machine-order[data-kind="IMP"]{background:#49371e;color:#ffe3ad;border-color:#876332}.machine-order[data-kind="VEC"]{background:#203c56;color:#d1e6ff;border-color:#456d91}.machine-order[data-kind="OUTROS"]{background:#383840;color:#eeeef2;border-color:#666674}
+
+/* Beta 6 — pastas e baixas por bem */
+#withdrawItems .asset-group-list{gap:12px}
+.wd-folder{min-width:0;border:1px solid #355246;border-radius:14px;background:#101e19;overflow:hidden}
+.wd-folder summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 16px;min-width:0;background:#ffffff04}
+.wd-folder summary::-webkit-details-marker{display:none}
+.wd-folder summary:hover{background:#ffffff09}
+.wd-folder summary:focus-visible{outline:2px solid var(--group-accent);outline-offset:-3px}
+.wd-chevron{color:var(--group-accent);font-size:19px;transition:transform .15s;flex-shrink:0}.wd-folder[open] .wd-chevron{transform:rotate(90deg)}
+.wd-ident{flex:1;min-width:0}.wd-ident strong{display:block;color:#eef8f2;font-size:15px;overflow-wrap:anywhere}.wd-ident small{color:var(--muted)}
+.wd-progress{width:155px;max-width:30%;text-align:right;flex-shrink:0;font-size:11px;color:var(--muted)}.wd-progress b{color:#dceee4}.wd-progress .progress{height:5px;margin:5px 0 0}
+.wd-content{padding:12px;border-top:1px solid #30483d}.wd-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.wd-all{display:flex;align-items:center;gap:8px;color:#e3f2e9;font-size:12px;font-weight:750;cursor:pointer}.wd-selection{font-size:11px;color:var(--muted)}
+#withdrawItems input[type=checkbox]{appearance:auto;width:19px;height:19px;min-width:19px;min-height:19px;padding:0;margin:0;box-shadow:none;accent-color:#66d79e;cursor:pointer;vertical-align:middle;flex-shrink:0}#withdrawItems input[type=checkbox]:disabled{cursor:default;opacity:.8}
+#withdrawItems .wd-table{min-width:0;table-layout:fixed;width:100%}#withdrawItems .wd-table td,#withdrawItems .wd-table th{padding:10px 7px;overflow-wrap:anywhere;white-space:normal}#withdrawItems .wd-table .wd-check{text-align:center;width:54px;white-space:nowrap}#withdrawItems .wd-table .wd-order{width:43px;text-align:center;font-weight:800;color:var(--muted)}#withdrawItems .wd-table .wd-code{width:15%}#withdrawItems .wd-table .wd-pos{width:13%}#withdrawItems .wd-table .wd-qty{width:10%;text-align:right}#withdrawItems .wd-table .wd-action{width:82px;text-align:center}#withdrawItems .wd-table .wd-desc{min-width:0}#withdrawItems .wd-table .wd-desc small{display:block;color:var(--muted);margin-top:3px}#withdrawItems .wd-table .wd-complete{background:#3bb67b0c}#withdrawItems .wd-table .wd-selected{background:#4dba9120}.wd-done{color:#86e3ad;font-size:11px;font-weight:800}.wd-pending{color:#f3c477}.wd-history{margin-top:13px}.wd-history summary{display:block;padding:8px 0;background:none;font-size:12px;color:var(--muted)}.wd-history summary:hover{background:none;color:var(--text)}
+@media(max-width:700px){.wd-folder summary{padding:12px 9px;gap:8px}.wd-progress{width:95px;max-width:25%}.wd-content{padding:8px}#withdrawItems .wd-table{min-width:650px}}
+
+/* BETA 7 — consolidado operacional, isolado das outras abas */
+#page-consolidado .cons-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+#page-consolidado .cons-stat{min-width:0;padding:17px 19px;border:1px solid #365143;border-radius:15px;background:linear-gradient(145deg,#192c23,#101e18);position:relative;overflow:hidden}
+#page-consolidado .cons-stat small{display:block;color:#a6b9ad;font-size:12px;font-weight:650}
+#page-consolidado .cons-stat b{display:block;font-size:clamp(25px,3vw,36px);letter-spacing:-1.5px;line-height:1.2;margin:8px 0 3px;font-variant-numeric:tabular-nums}
+#page-consolidado .cons-stat span{font-size:11px;color:#a6b9ad;display:block}
+#page-consolidado .cons-stat[data-tone=done] b,.cons-done{color:#7ce4ae!important}
+#page-consolidado .cons-stat[data-tone=pending] b,.cons-pending{color:#a9d7ff!important}
+#page-consolidado .cons-stat[data-tone=buy] b,.cons-buy{color:#ffd08a!important}
+#page-consolidado .cons-panel{padding:20px}
+#page-consolidado .panelhead h2{font-size:20px;margin:5px 0}
+#page-consolidado .cons-tools{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 12px}
+#page-consolidado .cons-filters{display:flex;gap:6px;flex-wrap:wrap}
+#page-consolidado .cons-filter{border:1px solid #354b40;border-radius:9px;background:#18271f;color:#c6d8cc;font-size:12px;font-weight:650;padding:9px 11px;display:flex;align-items:center;gap:7px;min-height:36px}
+#page-consolidado .cons-filter[aria-pressed=true]{background:#284c38;border-color:#6bba8b;color:#f5fff8}
+#page-consolidado .cons-filter small{font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+#page-consolidado .cons-tools .search{flex:1 1 230px;max-width:350px}
+#page-consolidado .cons-results{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;color:#9db6a7;font-size:11px;margin:0 0 10px}
+#page-consolidado .cons-results #consCount{font-weight:700;color:#d5e8db}
+#page-consolidado .cons-list{border:1px solid #344a3e;border-radius:13px;overflow:hidden}
+#page-consolidado .cons-grid{display:grid;grid-template-columns:minmax(185px,2.6fr) repeat(3,minmax(60px,.75fr)) minmax(91px,1fr) minmax(70px,.9fr);gap:9px;align-items:center;padding:13px 15px}
+#page-consolidado .cons-head{background:#23372c;color:#b5c9ba;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.35px;text-align:center}
+#page-consolidado .cons-head>span:first-child{text-align:left}
+#page-consolidado .cons-row{border-top:1px solid #2c4336;background:#101f18}
+#page-consolidado .cons-row:nth-child(odd){background:#14251c}
+#page-consolidado .cons-product{min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+#page-consolidado .cons-product strong{font-size:14px;color:#eefbf2;overflow-wrap:anywhere;line-height:1.35}
+#page-consolidado .cons-meta{font-size:11px;color:#b4c7ba;overflow-wrap:anywhere}
+#page-consolidado .cons-open{background:none;border:0;color:#a0dfb9;padding:3px 0;text-align:left;font-size:11px;font-weight:700;cursor:pointer}
+#page-consolidado .cons-open:hover{text-decoration:underline}
+#page-consolidado .cons-val{text-align:center;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+#page-consolidado .cons-val small{display:none}
+#page-consolidado .cons-zero{color:#8aab97!important}
+#page-consolidado .cons-stock{min-width:0;text-align:center}
+#page-consolidado .cons-stock input{width:100%;max-width:95px;min-width:0;text-align:center;font-size:14px;padding:8px 4px;border-color:#52685a;background:#0c1912;border-radius:8px}
+#page-consolidado .cons-detail{padding:6px 15px 14px;display:grid;gap:6px}
+#page-consolidado .cons-detail[hidden]{display:none}
+#page-consolidado .cons-detail-line{display:grid;grid-template-columns:minmax(120px,2fr) repeat(3,minmax(60px,1fr));gap:10px;align-items:center;border-top:1px solid #30483a;padding:8px 12px;background:#152b20;border-radius:7px;font-size:12px}
+#page-consolidado .cons-detail-line span:not(:first-child){text-align:center}
+#page-consolidado .cons-detail-line small{display:block;font-size:10px;color:#a6b9ad}
+#page-consolidado .cons-help{margin:16px 0 0;color:#a7c0b1;font-size:12px}
+#page-consolidado .cons-help summary{cursor:pointer;font-weight:700}
+#page-consolidado .cons-help p{max-width:850px;margin:8px 0}
+@media(max-width:1100px){#page-consolidado .cons-grid{gap:6px;padding:12px 10px;grid-template-columns:minmax(165px,2.3fr) repeat(3,minmax(50px,.7fr)) minmax(75px,.9fr) minmax(62px,.8fr)}}
+@media(max-width:730px){#page-consolidado .cons-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-consolidado .cons-stat{padding:12px}#page-consolidado .cons-panel{padding:13px}#page-consolidado .cons-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px}#page-consolidado .cons-head{display:none}#page-consolidado .cons-product{grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid #2c4336}#page-consolidado .cons-val small,#page-consolidado .cons-stock small{display:block;font-size:10px;color:#aec2b3!important;font-weight:600;margin-bottom:4px}#page-consolidado .cons-stock{grid-column:span 2}#page-consolidado .cons-detail-line{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#page-consolidado .cons-detail-line>span:first-child{grid-column:1/-1}#page-consolidado .cons-tools .search{max-width:none}}
+@media(min-width:731px){#page-consolidado .cons-stock small{display:none}}
+
+
+/* BETA 8 — paleta aprovada do Consolidado Geral; somente cores. */
+@media screen {
+ body{background:radial-gradient(ellipse at 90% 0%,#152334 0,transparent 55%),#0b121c;color:#f5f7fa}
+ body .sidebar{background:linear-gradient(165deg,#101923,#0d131d);border-right-color:#293541}
+ body .brandline{border-bottom-color:#34414e}
+ body .brandmark{background:#064d3b;border-color:#0cd99b;color:#e5fff7}
+ body .caps{color:#42e6b5}
+ body .navbtn{color:#e0e6ed}
+ body .navbtn:hover{background:#192836}
+ body .navbtn.active{background:linear-gradient(115deg,#063d33,#09312d);border-color:#00d69a;color:#effff9;box-shadow:inset 3px 0 #00d69a}
+ body .subtitle,body .asidefoot{color:#b8c3cf}
+ body .top{border-bottom-color:#344251}
+ body .pill{background:#0a302b;border-color:#08c28f;color:#66f4c7}
+ body .top .btn{background:#1b2837;border-color:#526274;color:#f1f5f9}
+ body .top .btn:hover{background:#26374a;border-color:#8496a9}
+ body .footer{color:#aebac8}
+ #page-consolidado .cons-stat{color:#f4f8fc;border-color:#40566a;background:linear-gradient(145deg,#182b3a,#111d2a)}
+ #page-consolidado .cons-stat small{color:#f0f4f8}
+ #page-consolidado .cons-stat span{color:#c1ccd7}
+ #page-consolidado .cons-stat[data-tone=total]{background:linear-gradient(145deg,#0c342e,#0d2526);border-color:#09ac83}
+ #page-consolidado .cons-stat[data-tone=done]{background:linear-gradient(145deg,#142e3e,#10202b);border-color:#4381a8}
+ #page-consolidado .cons-stat[data-tone=pending]{background:linear-gradient(145deg,#172e49,#111f31);border-color:#478bc8}
+ #page-consolidado .cons-stat[data-tone=buy]{background:linear-gradient(145deg,#30291e,#1d1c1b);border-color:#b38a49}
+ #page-consolidado .cons-stat[data-tone=done] b,#page-consolidado .cons-done{color:#36edac!important}
+ #page-consolidado .cons-stat[data-tone=pending] b,#page-consolidado .cons-pending{color:#83caff!important}
+ #page-consolidado .cons-stat[data-tone=buy] b,#page-consolidado .cons-buy{color:#ffd080!important}
+ #page-consolidado .cons-panel{background:linear-gradient(145deg,#1a2635,#131e2b);border-color:#47586b}
+ #page-consolidado .panelhead h2{color:#f6f8fb}
+ #page-consolidado .panelhead p{color:#bdc9d7}
+ #page-consolidado .btn.primary{background:linear-gradient(125deg,#16e6a6,#00d392);border-color:#2be7b0;color:#03251e;box-shadow:0 4px 16px #00d39219}
+ #page-consolidado .btn.primary:hover{background:#51f4c2;border-color:#75ffd3}
+ #page-consolidado .cons-filter{background:#111a25;border-color:#47586a;color:#e0e7ef}
+ #page-consolidado .cons-filter:hover{background:#223244;border-color:#74879c}
+ #page-consolidado .cons-filter[aria-pressed=true]{background:#064637;border-color:#00d59b;color:#f2fff9}
+ #page-consolidado .cons-tools .search{background:#131e2b;border-color:#526478;color:#f6f8fb}
+ #page-consolidado input::placeholder{color:#aebdcb}
+ #page-consolidado .cons-results{color:#b6c3d0}
+ #page-consolidado .cons-results #consCount{color:#e2e9f1}
+ #page-consolidado .cons-list{border-color:#526174}
+ #page-consolidado .cons-head{background:#223041;color:#edf2f8}
+ #page-consolidado .cons-row{background:#101923;border-top-color:#344251}
+ #page-consolidado .cons-row:nth-child(odd){background:#141e2a}
+ #page-consolidado .cons-product strong{color:#f5f7fb}
+ #page-consolidado .cons-meta{color:#c0cbd7}
+ #page-consolidado .cons-open{color:#58eeb8}
+ #page-consolidado .cons-val{color:#f5f7fa}
+ #page-consolidado .cons-zero{color:#91b5b5!important}
+ #page-consolidado .cons-stock input{background:#0e151e;border-color:#697786;color:#f6f8fb}
+ #page-consolidado .cons-stock input:focus,#page-consolidado .cons-tools input:focus{border-color:#25dba5;box-shadow:0 0 0 3px #25dba522}
+ #page-consolidado .cons-detail-line{background:#1b2938;border-top-color:#3b4c5f;color:#e7edf5}
+ #page-consolidado .cons-detail-line small,#page-consolidado .cons-help{color:#c0cbd7}
+ #page-consolidado .cons-help summary{color:#e2eaf3}
+ #page-consolidado .cons-product{border-bottom-color:#344251}
+ #page-consolidado .cons-val small,#page-consolidado .cons-stock small{color:#c0cbd7!important}
+}
+
+
+/* BETA 9 — mesma identidade visual em todas as abas, inclusive formulários. */
+@media screen {
+ :root{--bg:#0b121c;--bg2:#101923;--panel:#1a2635;--panel2:#223041;--line:#344251;--muted:#b8c3cf;--text:#f5f7fa;--green:#00d392;--green2:#08a87b;--warn:#ffd080;--bad:#ffaaa9}
+ .dot{background:#00d392}
+ .panel,#machineEditor{background:linear-gradient(145deg,#1a2635,#131e2b);border-color:#47586b}
+ .panelhead h2,.sectiontitle{color:#f6f8fb}
+ .panelhead p,.smallnote,.muted,.field label{color:#bdc9d7}
+ .btn{background:linear-gradient(145deg,#233244,#1b2837);border-color:#526274;color:#f1f5f9}
+ .btn:hover{background:#26374a;border-color:#8496a9}
+ .btn.primary{background:linear-gradient(125deg,#16e6a6,#00d392);border-color:#2be7b0;color:#03251e;box-shadow:0 4px 16px #00d39219}
+ .btn.primary:hover{background:#51f4c2;border-color:#75ffd3}
+ .btn.danger{background:#39242d;border-color:#88525c;color:#ffb1b1}
+ .btn.danger:hover{background:#542d39;border-color:#ee868b}
+ .btn.ghost{background:transparent;border-color:transparent}
+ .btn:focus-visible,.navbtn:focus-visible,.tab:focus-visible{outline-color:#42e6b5}
+ .metric{background:linear-gradient(145deg,#182b3a,#111d2a);border-color:#40566a}
+ .metric .label{color:#e0e8ef}.metric .number{color:#f5f7fa}
+ #page-painel .metric:nth-child(1){background:linear-gradient(145deg,#0c342e,#0d2526);border-color:#09ac83}
+ #page-painel .metric:nth-child(2){background:linear-gradient(145deg,#142e3e,#10202b);border-color:#4381a8}
+ #page-painel .metric:nth-child(2) .number{color:#36edac}
+ #page-painel .metric:nth-child(3){background:linear-gradient(145deg,#172e49,#111f31);border-color:#478bc8}
+ #page-painel .metric:nth-child(3) .number{color:#83caff}
+ #page-painel .metric:nth-child(4){background:linear-gradient(145deg,#30291e,#1d1c1b);border-color:#b38a49}
+ .metric .number.warn,.money{color:#ffd080}
+ .notice{background:#102b2d;border-color:#2c7365;color:#c4f4e5}
+ .notice.warn{background:#30291e;border-color:#956f37;color:#ffe0a5}
+ .machine{background:#182533;border-color:#425368}
+ .machine:hover{background:#223347;border-color:#579c98}
+ .machine.active{background:linear-gradient(115deg,#0d3c36,#1b2d3b);border-color:#00d69a;box-shadow:inset 3px 0 #00d69a}
+ .machine strong{color:#f5f7fa}.machine .muted{color:#b8c3cf}
+ .asset-group{--group-accent:#42e6b5;--group-bg:#00d3920b;border-color:#00d39228}
+ .asset-group[data-kind="IMP"]{--group-accent:#ffd080;--group-bg:#ffd0800b;border-color:#ffd08028}
+ .asset-group[data-kind="VEC"]{--group-accent:#83caff;--group-bg:#83caff0b;border-color:#83caff28}
+ .asset-group[data-kind="OUTROS"]{--group-accent:#c4c9d5;--group-bg:#c4c9d50b;border-color:#c4c9d528}
+ .machine-order{background:#0a3c31;border-color:#217c66;color:#aaf7dc}
+ .machine-order[data-kind="IMP"]{background:#392d1d;border-color:#8f6c37;color:#ffe0aa}
+ .machine-order[data-kind="VEC"]{background:#17354e;border-color:#426f99;color:#d1e6ff}
+ .machine-order[data-kind="OUTROS"]{background:#303847;border-color:#646d7e;color:#e6eaf2}
+ .tablewrap{background:#101923;border-color:#526174;scrollbar-color:#53677c #101923}
+ .tablewrap th,th{background:#223041;color:#edf2f8;border-bottom-color:#47586b}
+ .tablewrap td,td{color:#e7edf5;border-top-color:#344251}
+ tbody tr:nth-child(even){background:#ffffff03}tbody tr:hover{background:#83caff0c}
+ .code{color:#58eeb8}
+ #machineEditor td:nth-child(4){color:#c0cbd7}#machineEditor td:nth-child(5){color:#f5f7fa}
+ .smalltag{background:#0c342e;border-color:#267765;color:#aaf7dc}
+ .smalltag.warn{background:#392d1d;border-color:#8f6c37;color:#ffd080}
+ .stockbar{background:#162838;border-color:#40566a;color:#e7edf5}.stockbar strong{color:#83caff}
+ .tab{background:#111a25;border-color:#47586a;color:#e0e7ef}.tab.active{background:#064637;border-color:#00d59b;color:#f2fff9}
+ input,select,textarea{background:#0e151e;border-color:#526478;color:#f6f8fb;accent-color:#00d392}
+ input::placeholder{color:#aebdcb}input:focus,select:focus,textarea:focus{border-color:#25dba5;box-shadow:0 0 0 3px #25dba522}
+ .modalwrap{background:#050b11c4}.modal{background:linear-gradient(155deg,#223041,#131e2b);border-color:#526478;color:#f5f7fa}
+ .toast{background:#0d5142;border-color:#36edac;color:#f5f7fa}
+ .empty{background:#ffffff03;border-color:#526478;color:#b8c3cf}.empty strong{color:#f5f7fa}
+ .line{background:#344251}.progress{background:#344251}.progress span{background:#00d392}
+ .savehint{color:#58eeb8}::-webkit-scrollbar-thumb{background:#53677c;border-color:#101923}
+ .wd-folder{background:#101923;border-color:#47586b}.wd-folder summary{background:#ffffff04}.wd-folder summary:hover{background:#ffffff09}
+ .wd-ident strong,.wd-progress b,.wd-all{color:#edf2f8}.wd-content{border-top-color:#344251}
+ #withdrawItems input[type=checkbox]{accent-color:#00d392}
+ #withdrawItems .wd-table .wd-complete{background:#00d3920a}#withdrawItems .wd-table .wd-selected{background:#00d39219}
+ .wd-done{color:#36edac}.wd-pending{color:#ffd080}
+}
+
+/* Beta 10 — final visual pass; print layout unchanged. */
+@media screen {
+ [hidden]{display:none!important}
+ body{font-size:14px;line-height:1.55;background:radial-gradient(ellipse at 78% 0%,#152334 0,transparent 45%),#0b121c}
+ body .sidebar{background:linear-gradient(170deg,#111c29,#0d141e 65%);padding:25px 14px;overflow-y:auto;display:flex;flex-direction:column}
+ .brandline{margin-bottom:26px;padding:3px 2px 21px;border-bottom:1px solid #344251}
+ .brandmark{flex-shrink:0;background:#0b3c32;border:1px solid #1f8f72;color:#6cf5ca}
+ .nav{gap:6px}.navbtn{min-height:44px;white-space:normal;line-height:1.3;font-size:13px;transition:background .15s,border-color .15s}
+ .asidefoot{position:static;margin-top:auto;padding:24px 4px 4px;color:#aebac8;line-height:1.55}
+ .main{padding:26px clamp(16px,2.6vw,40px) 44px}.top{min-height:82px;gap:14px;margin-bottom:22px;padding-bottom:18px}
+ .top .caps{letter-spacing:1.4px}.top h1{letter-spacing:-.8px}
+ .panel{border-radius:15px;box-shadow:0 8px 30px #00000016}.panelhead{gap:12px;flex-wrap:wrap}.panelhead h2{line-height:1.3;letter-spacing:-.25px}
+ .metric,.cons-stat{font-variant-numeric:tabular-nums}.metric .number{line-height:1.12}
+ .asset-search-wrap{margin:0 0 12px}.asset-search-wrap input{width:100%;min-width:0}
+ .wd-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.wd-tools input{flex:1 1 240px;min-width:0}.wd-tools select{flex:0 1 210px;min-width:0}
+ .machine{gap:10px;min-width:0}.machine>div{min-width:0;overflow-wrap:anywhere}.machine strong{line-height:1.5}.machine-order{white-space:nowrap}
+ .tablewrap{max-width:100%;overscroll-behavior-inline:contain}.wd-table td{vertical-align:middle}
+ .wd-folder summary{min-height:64px}.wd-ident{min-width:0;overflow-wrap:anywhere}
+ .cons-row .cons-product{min-width:0;overflow-wrap:anywhere}.cons-stock input{font-variant-numeric:tabular-nums}
+ .btn,.cons-filter,input,select,textarea{min-height:36px}.btn.sm{min-height:32px}.btn{transition:background .15s,border-color .15s,box-shadow .15s}
+ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,label.btn:focus-within{outline:2px solid #72f5cd;outline-offset:3px}
+ .pill.save-error{background:#45212a;border-color:#e88990;color:#ffd5d8}
+ .modal{max-height:calc(100dvh - 30px);overflow:auto}.toast{max-width:calc(100vw - 32px);z-index:120}
+ .footer{margin-top:28px;letter-spacing:.5px}
+ @media(max-width:900px){body .sidebar{padding:12px 14px;display:block;overflow:visible}.brandline{margin-bottom:10px;padding-bottom:12px}.asidefoot{display:none}.main{padding:18px 14px 36px}.navbtn{min-height:38px}.top .actions{flex-wrap:wrap}}
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+}
+
+#cloudBlock[hidden],#cloudRetry[hidden]{display:none!important}
+@media print{#cloudBlock{display:none!important}}
+</style></head><body>
+<div class="layout"><aside class="sidebar"><div class="brandline"><div class="brandmark">▦</div><div><div class="caps">SERRA AZUL · GESTÃO</div><div class="brand">Planejamento de Revisões</div><div class="subtitle">Controle e separação de peças</div></div></div><div class="nav"><button class="navbtn active" data-page="painel" onclick="navigate('painel')">▣ Visão geral</button><button class="navbtn" data-page="maquinas" onclick="navigate('maquinas')">▤ Bens e peças</button><button class="navbtn" data-page="consolidado" onclick="navigate('consolidado')">∑ Consolidado geral</button><button class="navbtn" data-page="retiradas" onclick="navigate('retiradas')">✍ Retiradas</button><button class="navbtn" data-page="exportar" onclick="navigate('exportar')">▣ Exportação / Impressão</button></div><div class="asidefoot"><span class="dot"></span> CENTRAL DE GESTÃO<br><span style="display:block;margin-top:8px">Dados salvos na base de revisões. Estoque e baixas independentes do Almoxarifado.</span></div></aside><main class="main"><header class="top"><div><div class="caps">CENTRAL DE GESTÃO · PLANEJAMENTO DE REVISÕES</div><h1 id="pagetitle">Visão geral</h1><div class="subtitle" id="pagesubtitle">Organize revisões por patrimônio e consolide itens automaticamente.</div></div><div class="actions"><span class="pill" id="saveStatus" role="status">● CONECTANDO</span><button class="btn" onclick="backupJSON()">↥ Salvar backup</button><label class="btn" style="cursor:pointer">↧ Restaurar backup<input type="file" hidden accept="application/json,.json" onchange="restoreJSON(event)"></label></div></header>
+<section class="section active" id="page-painel"><div class="cards"><div class="metric"><div class="label">BENS NA REVISÃO</div><div class="number" id="kMachines">0</div></div><div class="metric"><div class="label">CÓDIGOS CONSOLIDADOS</div><div class="number" id="kCodes">0</div></div><div class="metric"><div class="label">UNIDADES NECESSÁRIAS</div><div class="number" id="kNeed">0</div></div><div class="metric"><div class="label">UNIDADES A COMPRAR</div><div class="number warn" id="kBuy">0</div></div></div><div class="panel"><div class="panelhead"><div><h2>Planejamento de peças por patrimônio</h2><p>Crie uma relação individual para cada máquina. O consolidado soma os códigos automaticamente.</p></div><button class="btn primary" onclick="navigate('maquinas');showNewMachine()">+ Novo bem</button></div><div class="notice"><strong>Controle de revisões.</strong> Estoque informado manualmente, sem alterar o estoque oficial.</div><div id="overviewMachines" class="listmachines"></div></div><div class="panel"><div class="panelhead"><div><h2>Fluxo de trabalho</h2><p>Do cadastro individual à assinatura em papel.</p></div></div><div class="trow" style="gap:12px"><span class="smalltag">1 · CADASTRAR BENS</span><span class="smalltag">2 · LANÇAR PEÇAS</span><span class="smalltag">3 · CONSOLIDAR</span><span class="smalltag">4 · CONFERIR ESTOQUE</span><span class="smalltag">5 · IMPRIMIR E ASSINAR</span></div></div></section>
+<section class="section" id="page-maquinas"><div class="split"><div class="panel"><div class="panelhead"><div><h2>Patrimônios</h2><p>Sequência independente para MAQ, IMP, VEC e outros.</p></div><button class="btn primary sm" onclick="showNewMachine()">+ Adicionar</button></div><div class="asset-search-wrap"><input id="assetSearch" type="search" oninput="filterAssetList()" placeholder="Buscar patrimônio ou tipo" aria-label="Buscar patrimônio"></div><div id="machineList" class="listmachines"></div></div><div><div class="panel" id="machineEditor"><div class="empty">▤<strong>Selecione uma máquina</strong>Cadastre ou escolha um patrimônio para inserir as peças da revisão.</div></div></div></div></section>
+<section class="section" id="page-consolidado">
+  <div class="cons-summary" id="consSummary" aria-label="Resumo geral"></div>
+  <div class="panel cons-panel">
+    <div class="panelhead"><div><div class="caps">RELAÇÃO ÚNICA DE PEÇAS</div><h2>O que precisamos para a revisão?</h2><p>Os códigos iguais de todos os bens são somados em uma única linha.</p></div><button class="btn primary" onclick="exportWorkbook()">↧ Exportar Excel</button></div>
+    <div class="cons-tools"><div class="cons-filters" id="consFilters" role="group" aria-label="Filtrar peças"></div><input class="search" id="consSearch" oninput="renderConsolidated()" placeholder="Buscar código, peça, posição ou bem" aria-label="Buscar peças"></div>
+    <div class="cons-results"><span id="consCount"></span><span>Abra uma peça para ver a divisão por bem.</span></div>
+    <div id="consTable"></div>
+    <details class="cons-help"><summary>Como são calculados os valores?</summary><p><b>Pedido:</b> soma da quantidade solicitada para todos os bens. <b>Retirado:</b> quantidade já entregue. <b>Pendente:</b> pedido menos retirado.</p><p><b>Estoque informado:</b> quantidade prevista para atender a revisão, preenchida manualmente. Não é um saldo de estoque em tempo real e não diminui automaticamente com as baixas. <b>Falta prevista:</b> pedido menos estoque informado, nunca abaixo de zero. Essa previsão mantém a regra das versões anteriores; revise o estoque informado antes de comprar. Para registrar baixas, use a aba Retiradas.</p></details>
+  </div>
+</section>
+<section class="section" id="page-retiradas"><div class="panel"><div class="panelhead"><div><h2>Baixas por patrimônio</h2><p>Abra a pasta do bem, marque as peças entregues e confirme a baixa. A ordem segue a relação original.</p></div><div class="actions"><button class="btn sm" onclick="expandWithdrawFolders(true)">Expandir tudo</button><button class="btn sm" onclick="expandWithdrawFolders(false)">Recolher tudo</button></div></div><div class="wd-tools"><input id="wdSearch" type="search" placeholder="Buscar patrimônio" aria-label="Buscar patrimônio para baixa" oninput="filterWithdrawFolders()"><select id="wdFilter" onchange="filterWithdrawFolders()" aria-label="Filtrar situação"><option value="all">Todos os bens</option><option value="pending">Com pendências</option><option value="done">Concluídos</option></select></div><div class="notice">Selecione as peças para baixar o saldo pendente. Use <strong>Parcial</strong> para entregar somente parte da quantidade. As peças já baixadas continuam visíveis e numeradas.</div><div id="withdrawItems"></div><div class="smallnote">Controle de entregas. Não altera o estoque oficial nem os dados de outros bens.</div></div></section>
+<section class="section" id="page-exportar"><div class="panel"><div class="panelhead"><div><h2>Exportar e imprimir</h2><p>Seis colunas conforme a planilha de referência, com espaço para assinatura em cada linha.</p></div></div><div class="notice">O arquivo Excel inclui <strong>uma aba para cada máquina</strong> e uma aba <strong>CONSOLIDADO</strong>. As folhas individuais mantêm as colunas CÓD-INTERNO, EQUIVALENTE, DESCRIÇÃO, POSIÇÃO, QNTD e ASSINATURA. Para retiradas parciais, há também uma aba de acompanhamento.</div><div class="fields"><div class="field"><label>Finalidade / revisão</label><input id="projectName" value="" onchange="setProjectName(this.value)"></div><div class="field"><label>Imprimir</label><select id="printScope"><option value="all">Todos os bens (uma folha por bem)</option><option value="MAQ">Somente máquinas (MAQ)</option><option value="IMP">Somente implementos (IMP)</option><option value="VEC">Somente veículos (VEC)</option><option value="OUTROS">Somente outros bens</option><option value="one">Apenas bem selecionado</option></select></div><div class="field"><label>Bem para impressão individual</label><select id="printMachine"></select></div></div><div class="line"></div><div class="actions"><button class="btn primary" onclick="exportWorkbook()">▤ Baixar Excel (.xlsx)</button><button class="btn" onclick="printSheets()">▣ Imprimir folhas A4</button><button class="btn" onclick="backupJSON()">Salvar dados da revisão (.json)</button></div><div class="smallnote">A exportação é feita dentro do próprio navegador, sem bibliotecas externas ou internet. A assinatura é preenchida à mão após imprimir.</div></div><div class="panel"><h2 style="margin-top:0">Prévia da estrutura</h2><div id="exportPreview"></div></div></section>
+<div class="footer">SERRA AZUL · PLANEJAMENTO DE REVISÕES · CENTRAL DE GESTÃO</div></main></div>
+<div class="modalwrap" id="modalwrap" role="dialog" aria-modal="true" aria-label="Cadastro"><div class="modal" id="modalContent"></div></div><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="printDoc" class="printdoc"></div><div id="cloudBlock" role="status" aria-live="polite" hidden style="position:fixed;inset:0;z-index:99999;background:#0b121cf2;display:grid;place-content:center;text-align:center;padding:24px;gap:16px"><span>Carregando revisões...</span><button id="cloudRetry" class="btn primary" onclick="initCloud()" hidden>Recarregar dados</button></div>
+<script>
+'use strict';
+const KEY='serra-azul-revisoes-limpo-v1';
+const DEMO={project:'',machines:[],stock:{},catalog:{},withdrawals:[]};
+const clone=x=>JSON.parse(JSON.stringify(x));
+function load(){return clone(DEMO)}
+let db=load(),currentId=db.machines[0]?.id||null,currentPage='painel',modalCallback=null;
+const $=id=>document.getElementById(id),upper=x=>String(x??'').trim().toLocaleUpperCase('pt-BR'),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);const num=x=>{const n=Number(String(x??0).replace(',','.'));return Number.isFinite(n)?Math.max(0,n):0};const fmt=x=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:3}).format(x||0);
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+let cloudRevision=null,cloudReady=false,cloudBusy=false;
+function blockCloud(on,msg=''){const box=$('cloudBlock');box.hidden=!on;box.querySelector('span').textContent=msg;document.querySelector('.layout').inert=on;$('modalwrap').inert=on;}
+function cloudStatus(msg,error=false){$('saveStatus').textContent=msg;$('saveStatus').classList.toggle('save-error',error)}
+async function initCloud(){closeModal();cloudReady=false;blockCloud(true,'Carregando revisões...');$('cloudRetry').hidden=true;try{if(window.parent===window||typeof window.parent.saRevRead!=='function')throw Error('Acesse este módulo pela Central de Gestão.');const row=await window.parent.saRevRead();db={...clone(DEMO),...validateBackup(row.payload)};cloudRevision=row.revision;currentId=db.machines[0]?.id||null;cloudReady=true;cloudStatus('● SINCRONIZADO');navigate('painel');blockCloud(false);}catch(e){cloudStatus('! NÃO CONECTADO',true);blockCloud(true,e.message||'Falha de conexão.');$('cloudRetry').hidden=false;}}
+async function persist(){if(!cloudReady||cloudBusy)return false;cloudBusy=true;blockCloud(true,'Salvando na Central...');$('cloudRetry').hidden=true;cloudStatus('● SALVANDO');try{const row=await window.parent.saRevWrite(cloudRevision,clone(db));cloudRevision=row.revision;cloudStatus('● SINCRONIZADO');return true;}catch(e){cloudStatus('! NÃO SALVO',true);toast(e.message||'Não foi possível salvar.');cloudReady=false;return false;}finally{cloudBusy=false;if(cloudReady)blockCloud(false);else{blockCloud(true,'Alteração não confirmada. Recarregue a base antes de continuar.');$('cloudRetry').hidden=false;}}}
+async function persistOrRollback(before){if(await persist())return true;db=before;currentId=db.machines.some(m=>m.id===currentId)?currentId:db.machines[0]?.id||null;return false}
+window.saRevIsBusy=()=>cloudBusy;
+function catalog(){let map={...db.catalog};for(const m of db.machines)for(const it of m.items)if(it.code){let k=upper(it.code);if(!map[k])map[k]={eq:upper(it.eq),desc:upper(it.desc),pos:upper(it.pos)}}return map}
+function consolidated(){let map=new Map();for(const m of db.machines)for(const it of m.items){const code=upper(it.code),key=code||('DESC:'+upper(it.desc)+'|EQ:'+upper(it.eq));if(!key)continue;let x=map.get(key);if(!x){x={code,eq:it.eq,desc:it.desc,pos:it.pos,need:0,taken:0,machines:[]};map.set(key,x)}x.need+=num(it.qty);x.taken+=num(it.taken);x.machines.push(m.pat)}const cat=catalog();return [...map.values()].map(x=>({...x,eq:cat[x.code]?.eq||x.eq,desc:cat[x.code]?.desc||x.desc,pos:cat[x.code]?.pos||x.pos,stock:num(db.stock[x.code]),buy:Math.max(0,x.need-num(db.stock[x.code]))})).sort((a,b)=>a.code.localeCompare(b.code,'pt-BR',{numeric:true}))}
+function navigate(page){currentPage=page;document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.navbtn').forEach(x=>{x.classList.toggle('active',x.dataset.page===page);if(x.dataset.page===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});const titles={painel:['Visão geral','Organize revisões e veja os totais de todas as máquinas.'],maquinas:['Bens e peças','Relação separada por patrimônio, com posição física no almoxarifado.'],consolidado:['Consolidado geral','Uma peça por código. Confira o total, as retiradas e a previsão de compras.'],retiradas:['Controle de retiradas','Entregas parciais e quantidades ainda pendentes.'],exportar:['Exportação e impressão','Planilhas individuais, consolidado e espaços de assinatura.']};$('pagetitle').textContent=titles[page][0];$('pagesubtitle').textContent=titles[page][1];render()}
+function render(){const totals=consolidated();$('kMachines').textContent=db.machines.length;$('kCodes').textContent=totals.length;$('kNeed').textContent=fmt(totals.reduce((n,x)=>n+x.need,0));$('kBuy').textContent=fmt(totals.reduce((n,x)=>n+x.buy,0));renderOverview();renderMachines();renderConsolidated();renderWithdrawals();renderExport();filterAssetList();filterWithdrawFolders()}
+const assetGroups=[['MAQ','Máquinas'],['IMP','Implementos'],['VEC','Veículos'],['OUTROS','Outros bens']];
+function assetGroup(m){const p=upper(m.pat);return ['MAQ','IMP','VEC'].find(k=>p.startsWith(k))||'OUTROS'}
+function groupAssets(k){return db.machines.filter(m=>assetGroup(m)===k)}
+function orderedAssets(){return assetGroups.flatMap(([k])=>groupAssets(k))}
+function machineOrder(m){return groupAssets(assetGroup(m)).findIndex(x=>x.id===m.id)+1}
+function assetNumber(m){return `${assetGroup(m)} ${machineOrder(m)}°`}
+function machineNumber(m){return `<span class="machine-order" data-kind="${assetGroup(m)}">${assetNumber(m)}</span>`}
+function groupedAssets(renderItem){return assetGroups.map(([k,label])=>{const ms=groupAssets(k);return ms.length?`<div class="asset-group" data-kind="${k}"><div class="asset-group-head"><span>${label}</span><span class="asset-count">${ms.length} ${ms.length===1?'bem':'bens'}</span></div><div class="asset-group-list">${ms.map(renderItem).join('')}</div></div>`:''}).join('')}
+function assetOptions(){return assetGroups.map(([k,label])=>{const ms=groupAssets(k);return ms.length?`<optgroup label="${label}">${ms.map(m=>`<option value="${esc(m.id)}">${assetNumber(m)} · ${esc(m.pat)} — ${esc(m.type)}</option>`).join('')}</optgroup>`:''}).join('')}
+
+function filterAssetList(){const q=upper($('assetSearch').value);const root=$('machineList');for(const g of root.querySelectorAll('.asset-group')){let visible=0;for(const el of g.querySelectorAll('.machine')){el.hidden=!!q&&!upper(el.textContent).includes(q);if(!el.hidden)visible++}g.hidden=!visible}setFilterEmpty(root,!!q,'Nenhum patrimônio encontrado.');}
+function setFilterEmpty(root,active,message){let el=root.querySelector(':scope > .filter-empty');if(!el){el=document.createElement('div');el.className='empty filter-empty';el.textContent=message;root.append(el)}el.hidden=!active||!!root.querySelector('.asset-group:not([hidden])')||!db.machines.length;}
+function filterWithdrawFolders(){const q=upper($('wdSearch').value),mode=$('wdFilter').value,root=$('withdrawItems');for(const g of root.querySelectorAll('.asset-group')){let visible=0;for(const f of g.querySelectorAll('.wd-folder')){const m=db.machines.find(x=>x.id===f.dataset.mid);if(!m)continue;const pending=wdPending(m).length;f.hidden=!( (!q||upper(m.pat+' '+m.type).includes(q))&&(mode==='all'||(mode==='pending'&&pending>0)||(mode==='done'&&m.items.length>0&&!pending)));if(!f.hidden)visible++}g.hidden=!visible}setFilterEmpty(root,!!q||mode!=='all','Nenhum bem nesta seleção.');}
+function renderOverview(){$('overviewMachines').innerHTML=db.machines.length?groupedAssets(m=>`<div class="machine"><div><strong>${machineNumber(m)} ${esc(m.pat)} — ${esc(m.type)}</strong><span class="muted">${m.items.length} itens · ${fmt(m.items.reduce((n,i)=>n+num(i.qty),0))} unidade(s) previstas</span></div><button class="btn sm" onclick="openMachine('${m.id}')">Abrir relação</button></div>`):`<div class="empty"><strong>Nenhum bem cadastrado</strong>Adicione o primeiro patrimônio para iniciar.</div>`}
+function renderMachines(){$('machineList').innerHTML=db.machines.length?groupedAssets(m=>`<div class="machine ${m.id===currentId?'active':''}"><div><strong>${machineNumber(m)} ${esc(m.pat)}</strong><span class="muted">${esc(m.type)} · ${m.items.length} peça(s)</span></div><button class="btn sm" onclick="openMachine('${m.id}')">Abrir</button></div>`):`<div class="empty">Nenhum patrimônio cadastrado.</div>`;const m=db.machines.find(x=>x.id===currentId);if(!m){$('machineEditor').innerHTML='<div class="empty"><strong>Selecione uma máquina</strong>Adicione o primeiro patrimônio para começar.</div>';return}
+const items=m.items.map(i=>`<tr><td class="code">${esc(i.code||'—')}</td><td>${esc(i.eq||'—')}</td><td><strong>${esc(i.desc||'—')}</strong></td><td>${esc(catalog()[upper(i.code)]?.pos||i.pos||'—')}</td><td class="num">${fmt(i.qty)}</td><td><div class="actionsmini"><button class="btn sm" onclick="editItem('${m.id}','${i.id}')">Editar</button><button class="btn sm danger" onclick="deleteItem('${m.id}','${i.id}')">Excluir</button></div></td></tr>`).join('');$('machineEditor').innerHTML=`<div class="panelhead"><div><div class="caps">REVISÃO INDIVIDUAL</div><h2>${machineNumber(m)} ${esc(m.pat)} — ${esc(m.type)}</h2><p>${m.items.length} item(ns) cadastrados · quantidade total ${fmt(m.items.reduce((n,i)=>n+num(i.qty),0))}</p></div><div class="actionsmini"><button class="btn sm" onclick="editMachine('${m.id}')">Renomear</button><button class="btn sm danger" onclick="deleteMachine('${m.id}')">Excluir máquina</button></div></div><div class="actions" style="margin-bottom:14px"><button class="btn primary" onclick="showItemForm('${m.id}')">+ Adicionar peça</button><button class="btn" onclick="showPasteForm('${m.id}')">▤ Colar várias peças</button><button class="btn" onclick="navigate('exportar');$('printScope').value='one';$('printMachine').value='${m.id}'">Imprimir relação</button></div>${m.items.length?`<div class="tablewrap"><table><thead><tr><th>CÓD-INTERNO</th><th>EQUIVALENTE</th><th>DESCRIÇÃO</th><th>POSIÇÃO</th><th>QNTD</th><th>AÇÕES</th></tr></thead><tbody>${items}</tbody></table></div>`:`<div class="empty"><strong>Relação vazia</strong>Use “Adicionar peça” ou cole várias linhas de uma planilha.</div>`}<div class="smallnote">Quando um código já existe, sua descrição, equivalente e posição são recuperados do cadastro compartilhado.</div>`}
+function openMachine(id){currentId=id;navigate('maquinas')}
+let modalReturnFocus=null;function showModal(body){modalReturnFocus=document.activeElement;$('modalContent').innerHTML=body;$('modalwrap').classList.add('open');const f=$('modalContent').querySelector('input:not([type=hidden]),select,textarea,button');f?.focus()}
+function closeModal(){if(!$('modalwrap').classList.contains('open'))return;$('modalwrap').classList.remove('open');modalReturnFocus?.focus()}
+$('modalwrap').addEventListener('click',e=>{if(e.target===$('modalwrap'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function showNewMachine(){showModal(`<h2>Novo patrimônio</h2><p>Adicione uma máquina ou implemento à revisão.</p><div class="fields"><div class="field"><label>Código do bem</label><input id="modalPat"></div><div class="field"><label>Tipo / descrição</label><input id="modalType"></div></div><div class="modalbuttons"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="saveMachine()">Adicionar bem</button></div>`);$('modalPat').focus()}
+async function saveMachine(id){const pat=upper($('modalPat').value),type=upper($('modalType').value);if(!pat||!type){toast('Informe o patrimônio e o tipo da máquina.');return}if(db.machines.some(m=>m.pat===pat&&m.id!==id)){toast('Este patrimônio já está cadastrado.');return}const before=clone(db);if(id){const m=db.machines.find(x=>x.id===id);if(m){m.pat=pat;m.type=type}}else{const m={id:uid(),pat,type,items:[]};db.machines.push(m);currentId=m.id}if(!await persistOrRollback(before))return;closeModal();navigate('maquinas');toast('Patrimônio salvo com sucesso.')}
+function editMachine(id){const m=db.machines.find(x=>x.id===id);if(!m)return;showModal(`<h2>Editar patrimônio</h2><div class="fields"><div class="field"><label>Código do bem</label><input id="modalPat" value="${esc(m.pat)}"></div><div class="field"><label>Tipo</label><input id="modalType" value="${esc(m.type)}"></div></div><div class="modalbuttons"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="saveMachine('${id}')">Salvar</button></div>`)}
+async function deleteMachine(id){const m=db.machines.find(x=>x.id===id);if(!m)return;if(m.items.some(it=>num(it.taken)>0)||db.withdrawals.some(w=>w.machine===id)){toast('Este bem possui histórico de retiradas e não pode ser excluído.');return}if(!confirm('Excluir a revisão de '+m.pat+' e todos os itens deste bem?'))return;const before=clone(db);db.machines=db.machines.filter(x=>x.id!==id);db.withdrawals=db.withdrawals.filter(x=>x.machine!==id);currentId=db.machines[0]?.id||null;if(!await persistOrRollback(before))return;render();toast('Bem excluído da revisão.')}
+function showItemForm(mid,id){const m=db.machines.find(x=>x.id===mid);if(!m)return;const it=m.items.find(x=>x.id===id)||{code:'',eq:'',desc:'',pos:'',qty:''};showModal(`<h2>${id?'Editar peça':'Adicionar peça'}</h2><p>${esc(m.pat)} · Informações compartilhadas pelo código interno.</p><div class="fields"><div class="field"><label>CÓD-INTERNO</label><input id="itemCode" value="${esc(it.code)}" oninput="prefillItem()"></div><div class="field"><label>EQUIVALENTE</label><input id="itemEq" value="${esc(it.eq)}"></div><div class="field" style="grid-column:1/-1"><label>DESCRIÇÃO</label><input id="itemDesc" value="${esc(it.desc)}"></div><div class="field"><label>POSIÇÃO DO ALMOXARIFADO</label><input id="itemPos" value="${esc(it.pos)}"></div><div class="field"><label>QNTD PARA ESTA MÁQUINA</label><input type="number" id="itemQty" min="0.001" step="any" value="${it.qty === '' ? '' : num(it.qty)}"></div></div><div class="modalbuttons"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="saveItem('${mid}',${id?"'"+id+"'":'null'})">Salvar peça</button></div>`)}
+function prefillItem(){const c=upper($('itemCode').value),found=catalog()[c];if(found){$('itemEq').value=found.eq||'';$('itemDesc').value=found.desc||'';$('itemPos').value=found.pos||''}}
+function editItem(mid,id){showItemForm(mid,id)}
+async function saveItem(mid,id){const m=db.machines.find(x=>x.id===mid);if(!m)return;const code=upper($('itemCode').value),eq=upper($('itemEq').value),desc=upper($('itemDesc').value),pos=upper($('itemPos').value),qty=num($('itemQty').value);if(!code&&!eq&&!desc){toast('Informe um código ou descrição.');return}if(qty<=0){toast('A quantidade deve ser maior que zero.');return}if(pos&&!/^[0-9A-Z-]+$/.test(pos)){toast('Use letras, números e hífens na posição.');return}let it=id?m.items.find(x=>x.id===id):null;const oldCode=it?.code||'';if(it&&num(it.taken)>0&&code!==oldCode){toast('Não altere o código de uma peça com retirada registrada.');return}if(it&&qty<num(it.taken)){toast('A quantidade não pode ficar abaixo do que já foi retirado.');return}const before=clone(db);if(!it){it={id:uid(),taken:0};m.items.push(it)}Object.assign(it,{code,eq,desc,pos,qty});if(code){db.catalog[code]={eq,desc,pos};for(const machine of db.machines)for(const item of machine.items)if(upper(item.code)===code){item.eq=eq;item.desc=desc;item.pos=pos}}if(oldCode&&oldCode!==code&&db.catalog[oldCode]){/* old catalog retained for historical records */}if(!await persistOrRollback(before))return;closeModal();render();toast('Peça salva na revisão.')}
+async function deleteItem(mid,id){const m=db.machines.find(x=>x.id===mid);if(!m)return;const i=m.items.find(x=>x.id===id);if(!i||!confirm('Excluir esta peça da revisão '+m.pat+'?'))return;if(num(i.taken)>0){toast('Esta peça já possui retirada registrada.');return}const before=clone(db);m.items=m.items.filter(x=>x.id!==id);if(!await persistOrRollback(before))return;render()}
+function showPasteForm(mid){showModal(`<h2>Colar peças de uma planilha</h2><p>Uma linha por peça, nesta ordem: CÓD-INTERNO, EQUIVALENTE, DESCRIÇÃO, POSIÇÃO, QNTD. Separe as colunas com TAB (copiando do Excel) ou ponto e vírgula.</p><textarea id="pasteRows" rows="9" style="min-height:190px"></textarea><div class="smallnote">A primeira linha será ignorada se contiver cabeçalhos. Linhas repetidas pelo mesmo código dentro da máquina serão somadas.</div><div class="modalbuttons" style="margin-top:13px"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="pasteItems('${mid}')">Importar linhas</button></div>`)}
+async function pasteItems(mid){const m=db.machines.find(x=>x.id===mid);if(!m)return;const input=$('pasteRows').value.split(/\r?\n/),proposed=[];for(const line of input){if(!line.trim())continue;const parts=(line.includes('\t')?line.split('\t'):line.split(';')).map(upper);if(parts.length<5){toast('Cada linha precisa ter cinco colunas.');return}const [code,eq,desc,pos,qtyText]=parts;if(/COD.?INTERNO/i.test(code)||/EQUIVALENTE/i.test(eq))continue;const qty=num(qtyText);if(!qty){toast('Quantidade inválida na linha: '+line.slice(0,35));return}proposed.push({code,eq,desc,pos,qty})}if(!proposed.length){toast('Nenhum item válido encontrado.');return}const before=clone(db);for(const r of proposed){const existed=m.items.find(x=>x.code&&x.code===r.code);if(existed){existed.qty+=r.qty}else m.items.push({...r,id:uid(),taken:0});if(r.code){const existing=db.catalog[r.code];const meta={eq:r.eq||existing?.eq||'',desc:r.desc||existing?.desc||'',pos:r.pos||existing?.pos||''};db.catalog[r.code]=meta;for(const mm of db.machines)for(const item of mm.items)if(item.code===r.code){item.eq=meta.eq;item.desc=meta.desc;item.pos=meta.pos}}}if(!await persistOrRollback(before))return;closeModal();render();toast(proposed.length+' linha(s) importada(s).')}
+let consMode='all';
+const consExpanded=new Set();
+function consKey(it){return upper(it.code)||('DESC:'+upper(it.desc)+'|EQ:'+upper(it.eq))}
+function consLeft(x){return Math.max(0,Math.round((x.need-x.taken)*1e9)/1e9)}
+function consMatches(x,mode){return mode==='all'||(mode==='pending'&&consLeft(x)>0)||(mode==='buy'&&x.buy>0)||(mode==='done'&&consLeft(x)===0)}
+function setConsMode(mode){consMode=mode;renderConsolidated()}
+function consDetail(x){const key=consKey(x);return orderedAssets().map(m=>{const items=m.items.filter(it=>consKey(it)===key);if(!items.length)return '';const need=items.reduce((n,it)=>n+num(it.qty),0),taken=items.reduce((n,it)=>n+num(it.taken),0);return `<div class="cons-detail-line"><span>${machineNumber(m)} <b>${esc(m.pat)}</b></span><span><small>Pedido</small>${fmt(need)}</span><span><small>Retirado</small>${fmt(taken)}</span><span><small>Pendente</small>${fmt(consLeft({need,taken}))}</span></div>`}).join('')}
+function renderConsolidated(){
+ const all=consolidated(),q=upper($('consSearch').value),sum=f=>all.reduce((n,x)=>n+f(x),0);
+ const stats=[['Total solicitado',sum(x=>x.need),'unidades em todos os bens','total'],['Já retirado',sum(x=>x.taken),'unidades entregues','done'],['Falta entregar',sum(consLeft),'unidades ainda pendentes','pending'],['Falta prevista',sum(x=>x.buy),'unidades previstas para compra','buy']];
+ $('consSummary').innerHTML=stats.map(([title,n,desc,tone])=>`<div class="cons-stat" data-tone="${tone}"><small>${title}</small><b>${fmt(n)}</b><span>${desc}</span></div>`).join('');
+ const filters=[['all','Todas'],['pending','Pendentes'],['buy','Falta prevista'],['done','Entregues']];
+ $('consFilters').innerHTML=filters.map(([mode,label])=>`<button class="cons-filter" type="button" aria-pressed="${consMode===mode}" onclick="setConsMode('${mode}')">${label}<small>${all.filter(x=>consMatches(x,mode)).length}</small></button>`).join('');
+ const rows=all.filter(x=>consMatches(x,consMode)&&(!q||[x.code,x.eq,x.desc,x.pos,...x.machines].some(v=>upper(v).includes(q))));
+ $('consCount').textContent=`${rows.length} de ${all.length} peça(s) consolidadas · totais gerais acima`;
+ const val=(label,v,cls='')=>`<div class="cons-val ${v?cls:'cons-zero'}"><small>${label}</small>${fmt(v)}</div>`;
+ $('consTable').innerHTML=rows.length?`<div class="cons-list"><div class="cons-grid cons-head"><span>Peça / localização</span><span>Pedido</span><span>Retirado</span><span>Pendente</span><span>Estoque informado</span><span>Falta prevista</span></div>${rows.map((x,i)=>{const key=consKey(x),open=consExpanded.has(key),count=new Set(x.machines).size;return `<div class="cons-row"><div class="cons-grid"><div class="cons-product"><strong>${esc(x.desc||x.eq||x.code||'Peça sem descrição')}</strong><span class="cons-meta">${esc(x.code||'SEM CÓDIGO')}${x.eq?' · EQ: '+esc(x.eq):''}</span><span class="cons-meta">Posição: ${esc(x.pos||'Não informada')}</span><button type="button" class="cons-open" data-i="${i}" aria-expanded="${open}">${open?'▾':'▸'} ${count} ${count===1?'bem':'bens'} · ${open?'recolher':'ver distribuição'}</button></div>${val('Pedido',x.need)}${val('Retirado',x.taken,'cons-done')}${val('Pendente',consLeft(x),'cons-pending')}<div class="cons-stock"><small>Estoque informado</small>${x.code?`<input type="number" min="0" step="any" aria-label="Estoque informado de ${esc(x.code)}" data-i="${i}" value="${x.stock}">`:'<span class="muted" title="Informe o código interno para editar o estoque">—</span>'}</div>${val('Falta prevista',x.buy,'cons-buy')}</div><div class="cons-detail" ${open?'':'hidden'}>${consDetail(x)}</div></div>`}).join('')}</div>`:`<div class="empty"><strong>${all.length?'Nenhuma peça neste filtro':'Nenhuma peça cadastrada'}</strong>${all.length?'Mude o filtro ou a pesquisa para ver outras peças.':'Cadastre peças em Bens e peças para começar.'}</div>`;
+ for(const b of $('consTable').querySelectorAll('.cons-open'))b.addEventListener('click',()=>{const key=consKey(rows[Number(b.dataset.i)]),d=b.closest('.cons-row').querySelector('.cons-detail'),open=d.hidden;if(open)consExpanded.add(key);else consExpanded.delete(key);d.hidden=!open;b.setAttribute('aria-expanded',String(open));const count=new Set(rows[Number(b.dataset.i)].machines).size;b.textContent=`${open?'▾':'▸'} ${count} ${count===1?'bem':'bens'} · ${open?'recolher':'ver distribuição'}`});
+ for(const el of $('consTable').querySelectorAll('.cons-stock input'))el.addEventListener('change',()=>setStock(rows[Number(el.dataset.i)].code,el.value));
+}
+async function setStock(code,value){if(!code)return;const before=clone(db);db.stock[code]=num(value);await persistOrRollback(before);render()}
+const wdSelected=new Map();
+const wdOpen=new Set();
+let wdBatch=null;
+function wdRemaining(it){return Math.max(0,Math.round((num(it.qty)-num(it.taken))*1e9)/1e9)}
+function wdPending(m){return m.items.filter(it=>wdRemaining(it)>0)}
+function wdSelectedItems(m){const sel=wdSelected.get(m.id)||new Set();return wdPending(m).filter(it=>sel.has(it.id))}
+function wdFolder(m){const cat=catalog(),pending=wdPending(m),done=m.items.length-pending.length,sel=wdSelectedItems(m),selected=new Set(sel.map(it=>it.id));wdSelected.set(m.id,selected);const full=m.items.length>0&&!pending.length;const history=db.withdrawals.filter(x=>x.machine===m.id);const pct=m.items.length?Math.round(done/m.items.length*100):0;
+return `<details class="wd-folder" data-mid="${esc(m.id)}" ${wdOpen.has(m.id)?'open':''}><summary><span class="wd-chevron" aria-hidden="true">›</span><div class="wd-ident"><strong>${machineNumber(m)} ${esc(m.pat)}</strong><small>${esc(m.type)} · ${m.items.length} peça(s)</small></div><div class="wd-progress"><b>${done}/${m.items.length} baixadas</b><div class="progress"><span style="width:${pct}%"></span></div>${full?'Concluído':pending.length+' pendente(s)'}</div></summary><div class="wd-content">${m.items.length?`<div class="wd-toolbar"><label class="wd-all"><input type="checkbox" class="wd-master" aria-label="Marcar todas as peças pendentes de ${esc(m.pat)}" ${pending.length&&sel.length===pending.length?'checked':''} ${pending.length?'':'disabled'}> Marcar todas as pendentes</label><div class="actions" style="align-items:center"><span class="wd-selection">${sel.length} selecionada(s)</span><button class="btn primary sm wd-commit" ${sel.length?'':'disabled'}>Baixar selecionadas</button></div></div><div class="tablewrap"><table class="wd-table"><thead><tr><th class="wd-check">BAIXA</th><th class="wd-order">Nº</th><th class="wd-code">CÓDIGO</th><th class="wd-desc">DESCRIÇÃO</th><th class="wd-pos">POSIÇÃO</th><th class="wd-qty">PEDIDO</th><th class="wd-qty">BAIXADO</th><th class="wd-qty">PEND.</th><th class="wd-action">AÇÃO</th></tr></thead><tbody>${m.items.map((it,i)=>{const left=wdRemaining(it),complete=left===0,checked=selected.has(it.id);return `<tr class="${complete?'wd-complete':checked?'wd-selected':''}"><td class="wd-check"><input type="checkbox" class="wd-item" data-iid="${esc(it.id)}" aria-label="${complete?'Peça baixada':'Marcar peça'} ${i+1}: ${esc(it.desc)}" ${complete||checked?'checked':''} ${complete?'disabled':''}></td><td class="wd-order">${String(i+1).padStart(2,'0')}</td><td class="wd-code code">${esc(it.code||'—')}</td><td class="wd-desc"><strong>${esc(it.desc)}</strong>${it.eq?`<small>EQ: ${esc(it.eq)}</small>`:''}</td><td class="wd-pos">${esc(cat[upper(it.code)]?.pos||it.pos||'—')}</td><td class="wd-qty">${fmt(it.qty)}</td><td class="wd-qty">${fmt(it.taken)}</td><td class="wd-qty ${left?'wd-pending':''}"><strong>${fmt(left)}</strong></td><td class="wd-action">${complete?'<span class="wd-done">✓ Baixada</span>':`<button class="btn sm wd-partial" data-iid="${esc(it.id)}">Parcial</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhuma peça cadastrada neste patrimônio.</div>'}${history.length?`<details class="wd-history"><summary>Histórico de retiradas (${history.length})</summary><div class="tablewrap"><table style="min-width:520px"><thead><tr><th>DATA</th><th>PEÇA</th><th>QTD</th><th>RETIRADO POR</th><th>OBSERVAÇÃO</th></tr></thead><tbody>${history.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.code||x.desc)}</td><td>${fmt(x.qty)}</td><td>${esc(x.person)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></details>`:''}</div></details>`}
+function renderWithdrawals(){const root=$('withdrawItems');for(const f of root.querySelectorAll('.wd-folder')){if(f.open)wdOpen.add(f.dataset.mid);else wdOpen.delete(f.dataset.mid)}root.innerHTML=db.machines.length?groupedAssets(wdFolder):'<div class="empty">Cadastre um patrimônio antes de registrar baixas.</div>';for(const f of root.querySelectorAll('.wd-folder')){const m=db.machines.find(x=>x.id===f.dataset.mid);if(!m)continue;const master=f.querySelector('.wd-master');if(master){const n=wdSelectedItems(m).length;master.indeterminate=n>0&&n<wdPending(m).length;master.addEventListener('change',()=>{wdSelected.set(m.id,new Set(master.checked?wdPending(m).map(i=>i.id):[]));renderWithdrawals()})}for(const box of f.querySelectorAll('.wd-item:not(:disabled)'))box.addEventListener('change',()=>{const selected=wdSelected.get(m.id)||new Set();if(box.checked)selected.add(box.dataset.iid);else selected.delete(box.dataset.iid);wdSelected.set(m.id,selected);renderWithdrawals()});f.querySelector('.wd-commit')?.addEventListener('click',()=>wdBatchForm(m.id));for(const b of f.querySelectorAll('.wd-partial'))b.addEventListener('click',()=>withdrawForm(m.id,b.dataset.iid))}filterWithdrawFolders()}
+function expandWithdrawFolders(open){for(const f of $('withdrawItems').querySelectorAll('.wd-folder')){f.open=open;if(open)wdOpen.add(f.dataset.mid);else wdOpen.delete(f.dataset.mid)}}
+function wdToday(){const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}
+function wdBatchForm(mid){const m=db.machines.find(x=>x.id===mid);if(!m)return;const items=wdSelectedItems(m);if(!items.length)return;wdBatch={mid,ids:items.map(i=>i.id)};showModal(`<h2>Confirmar baixa de peças</h2><p>${esc(m.pat)} · ${items.length} peça(s) · ${fmt(items.reduce((n,i)=>n+wdRemaining(i),0))} unidade(s) pendente(s). A baixa é somente deste patrimônio.</p><div class="fields"><div class="field"><label for="wdDate">Data de retirada</label><input type="date" id="wdDate" value="${wdToday()}"></div><div class="field"><label for="wdPerson">Quem retirou</label><input id="wdPerson"></div><div class="field" style="grid-column:1/-1"><label for="wdNote">Observação (opcional)</label><input id="wdNote"></div></div><div class="modalbuttons"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="wdCommitBatch()">Confirmar baixa</button></div>`)}
+async function wdCommitBatch(){if(!wdBatch)return;const {mid,ids}=wdBatch,m=db.machines.find(x=>x.id===mid);if(!m)return;const person=upper($('wdPerson').value),date=$('wdDate').value,note=upper($('wdNote').value);if(!person||!date){toast('Informe a data e quem retirou.');return}const items=wdPending(m).filter(i=>ids.includes(i.id));if(!items.length){closeModal();render();toast('Nenhuma peça pendente para baixar.');return}const before=clone(db);for(const it of items){const qty=wdRemaining(it);it.taken=num(it.qty);db.withdrawals.push({id:uid(),machine:mid,item:it.id,code:it.code,desc:it.desc,qty,date,person,note})}if(!await persist()){db=before;return}wdBatch=null;wdSelected.delete(mid);closeModal();render();toast(items.length+' peça(s) baixada(s) em '+m.pat+'.')}
+function withdrawForm(mid,iid){const m=db.machines.find(x=>x.id===mid),it=m?.items.find(x=>x.id===iid);if(!it)return;const remaining=Math.max(0,num(it.qty)-num(it.taken));showModal(`<h2>Registrar retirada parcial</h2><p>${esc(m.pat)} · ${esc(it.desc)}<br>Pendente: ${fmt(remaining)} unidade(s)</p><div class="fields"><div class="field"><label>Quantidade entregue</label><input type="number" id="wdQty" value="${remaining}" min="0.001" max="${remaining}" step="any"></div><div class="field"><label>Data de retirada</label><input type="date" id="wdDate" value="${wdToday()}"></div><div class="field" style="grid-column:1/-1"><label>Quem retirou</label><input id="wdPerson"></div><div class="field" style="grid-column:1/-1"><label>Observação (opcional)</label><input id="wdNote"></div></div><div class="modalbuttons"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="commitWithdrawal('${mid}','${iid}')">Registrar</button></div>`)}
+async function commitWithdrawal(mid,iid){const m=db.machines.find(x=>x.id===mid),it=m?.items.find(x=>x.id===iid);if(!it)return;const qty=num($('wdQty').value),person=upper($('wdPerson').value),left=num(it.qty)-num(it.taken);if(!Number.isFinite(qty)||qty<=0||qty>left+1e-9||!person||!$('wdDate').value){toast('Verifique a quantidade, data e quem retirou.');return}const before=clone(db);it.taken=Math.min(num(it.qty),num(it.taken)+qty);db.withdrawals.push({id:uid(),machine:mid,item:iid,code:it.code,desc:it.desc,qty,date:$('wdDate').value,person,note:upper($('wdNote').value)});if(!await persist()){db=before;return}closeModal();render();toast('Retirada registrada.')}
+function renderExport(){const opts=assetOptions();const prev=$('printMachine').value;$('printMachine').innerHTML=opts;$('printMachine').value=db.machines.some(m=>m.id===prev)?prev:currentId||'';$('projectName').value=db.project;$('exportPreview').innerHTML=`<div class="tablewrap"><table style="min-width:650px"><thead><tr><th>CÓD-INTERNO</th><th>EQUIVALENTE</th><th>DESCRIÇÃO</th><th>POSIÇÃO</th><th>QNTD</th><th>ASSINATURA</th></tr></thead><tbody>${(db.machines[0]?.items||[]).slice(0,5).map(it=>`<tr><td>${esc(it.code)}</td><td>${esc(it.eq)}</td><td>${esc(it.desc)}</td><td>${esc(it.pos)}</td><td>${fmt(it.qty)}</td><td>__________________</td></tr>`).join('')||'<tr><td colspan="6">SEM ITENS</td></tr>'}</tbody></table></div><div class="smallnote">Prévia das primeiras linhas da primeira máquina. A exportação mantém todos os itens de cada patrimônio.</div>`}
+async function setProjectName(v){const before=clone(db);db.project=upper(v);if(!await persistOrRollback(before))$('projectName').value=db.project}
+function backupJSON(){const b=new Blob([JSON.stringify({...db,exported_at:new Date().toISOString(),version:'1.0'},null,2)],{type:'application/json'});downloadBlob(b,'Backup_Revisoes_Serra_Azul.json');toast('Backup baixado. Guarde em local seguro.')}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500)}
+function validateBackup(data){
+ const record=v=>v&&typeof v==='object'&&!Array.isArray(v),id=v=>typeof v==='string'&&/^[A-Za-z0-9_-]+$/.test(v),finite=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+ if(!record(data)||!Array.isArray(data.machines)||!record(data.stock)||!Array.isArray(data.withdrawals))throw Error('Formato de backup incompatível.');
+ const mids=new Set(),items=new Map();for(const m of data.machines){if(!record(m)||!id(m.id)||mids.has(m.id)||typeof m.pat!=='string'||!m.pat.trim()||typeof m.type!=='string'||!Array.isArray(m.items))throw Error('Patrimônio inválido ou duplicado.');mids.add(m.id);const ids=new Set();items.set(m.id,ids);for(const it of m.items){if(!record(it)||!id(it.id)||ids.has(it.id)||!finite(it.qty)||it.qty<=0||!finite(it.taken??0)||(it.taken??0)>it.qty+1e-9)throw Error('Peça ou quantidade inválida em '+m.pat);ids.add(it.id);}}
+ for(const w of data.withdrawals){if(!record(w)||!items.get(w.machine)?.has(w.item)||!finite(w.qty)||w.qty<=0)throw Error('Histórico de retirada inválido.');}
+ for(const v of Object.values(data.stock)){if(!finite(v))throw Error('Estoque informado inválido.');}
+ if(data.catalog!=null&&!record(data.catalog))throw Error('Catálogo inválido.');return data;
+}
+async function restoreJSON(e){const f=e.target.files?.[0];e.target.value='';if(!f)return;try{const data=validateBackup(JSON.parse(await f.text()));if(!confirm('Restaurar '+data.machines.length+' bem(ns)? Isso substituirá os dados atuais da revisão. Salve um backup antes de continuar.'))return;const before=clone(db);db={project:'',catalog:{},...data};if(!await persistOrRollback(before))return;wdSelected.clear();wdOpen.clear();consExpanded.clear();$('withdrawItems').innerHTML='';currentId=db.machines[0]?.id||null;render();toast('Backup restaurado.')}catch(err){alert('Não foi possível restaurar: '+err.message)}}
+function printSheets(){const scope=$('printScope').value;const ms=scope==='one'?db.machines.filter(m=>m.id===$('printMachine').value):scope==='all'?orderedAssets():groupAssets(scope);if(!ms.length){toast('Cadastre uma máquina antes de imprimir.');return}const cat=catalog();$('printDoc').innerHTML=ms.map(m=>`<div class="print-sheet"><h1>${assetNumber(m)} · ${esc(m.pat)} — ${esc(m.type)}</h1><div class="print-meta"><span>${esc(db.project)}</span><span>DATA: ____/____/________</span></div><table><thead><tr><th>CÓD-INTERNO</th><th>EQUIVALENTE</th><th>DESCRIÇÃO</th><th>POSIÇÃO</th><th>QNTD</th><th>ASSINATURA</th></tr></thead><tbody>${m.items.map(it=>`<tr><td>${esc(it.code)}</td><td>${esc(it.eq)}</td><td>${esc(it.desc)}</td><td>${esc(cat[upper(it.code)]?.pos||it.pos)}</td><td>${fmt(it.qty)}</td><td class="print-sign"></td></tr>`).join('')}${Array.from({length:Math.max(0,Math.min(6,12-m.items.length))},()=>'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td class="print-sign"></td></tr>').join('')}</tbody></table><div class="print-foot">ASSINAR A LINHA CORRESPONDENTE A CADA PEÇA ENTREGUE. EM RETIRADAS PARCIAIS, ANOTAR A QUANTIDADE EFETIVAMENTE ENTREGUE AO LADO DA ASSINATURA.</div></div>`).join('');window.print()}
+// Gerador XLSX OpenXML/ZIP sem bibliotecas externas: pode funcionar sem internet.
+const E=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+const utf8=s=>new TextEncoder().encode(s);
+function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=c&1?(c>>>1)^0xedb88320:c>>>1}return(c^0xffffffff)>>>0}
+function u16(n){return[n&255,n>>>8&255]}function u32(n){return[n&255,n>>>8&255,n>>>16&255,n>>>24&255]}
+function zipStore(files){const local=[],central=[];let offset=0;for(const f of files){const name=utf8(f.name),data=utf8(f.content),crc=crc32(data),sz=data.length;const header=Uint8Array.from([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(sz),...u32(sz),...u16(name.length),...u16(0)]);local.push(header,name,data);central.push(Uint8Array.from([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(sz),...u32(sz),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset)]),name);offset+=header.length+name.length+data.length}const localLen=offset,centralLen=central.reduce((n,x)=>n+x.length,0),end=Uint8Array.from([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralLen),...u32(localLen),...u16(0)]);return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function excelCol(n){let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}
+function xCell(r,c,val,style=1){const ref=excelCol(c)+(r+1);if(typeof val==='number'&&Number.isFinite(val))return`<c r="${ref}" s="${style}"><v>${val}</v></c>`;return`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${E(val)}</t></is></c>`}
+function worksheet(title,headers,rows,signature=false){const all=[headers,...rows],w=signature?[17,23,54,19,12,28]:[17,23,54,19,17,17,17];const cols=w.map((n,i)=>`<col min="${i+1}" max="${i+1}" width="${n}" customWidth="1"/>`).join('');let xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="19"/><cols>${cols}</cols><sheetData>`;let rindex=0;const colnum=headers.length;if(title){xml+=`<row r="1" ht="32" customHeight="1">${xCell(0,0,title,3)}</row>`;rindex=2}xml+=`<row r="${rindex+1}" ht="28" customHeight="1">${headers.map((x,i)=>xCell(rindex,i,upper(x),2)).join('')}</row>`;for(let i=0;i<rows.length;i++){let r=rindex+1+i;xml+=`<row r="${r+1}" ht="28" customHeight="1">${rows[i].map((x,c)=>xCell(r,c,x,1)).join('')}</row>`}xml+='</sheetData>';if(title)xml+=`<mergeCells count="1"><mergeCell ref="A1:${excelCol(colnum-1)}1"/></mergeCells>`;xml+=`<printOptions horizontalCentered="1"/><pageMargins left="0.27" right="0.27" top="0.35" bottom="0.35" header="0.1" footer="0.1"/><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;C PÁGINA &amp;P / &amp;N</oddFooter></headerFooter></worksheet>`;return xml}
+function exportWorkbook(){if(!db.machines.length){toast('Cadastre ao menos uma máquina antes de exportar.');return}try{const cat=catalog(),data=[];const hs=['CÓD-INTERNO','EQUIVALENTE','DESCRIÇÃO','POSIÇÃO','QNTD','ASSINATURA'];orderedAssets().forEach((m,i)=>{data.push({name:(m.pat+' '+m.type).slice(0,31).replace(/[\\/:*?\[\]]/g,''),xml:worksheet(assetNumber(m)+' · '+m.pat+' — '+m.type,hs,m.items.map(it=>[it.code,it.eq,it.desc,cat[upper(it.code)]?.pos||it.pos,num(it.qty),'']),true)})});const consolidatedRows=consolidated();data.push({name:'CONSOLIDADO',xml:worksheet('CONSOLIDADO GERAL DE PEÇAS',['CÓD-INTERNO','EQUIVALENTE','DESCRIÇÃO','POSIÇÃO','QTD TOTAL','EM ESTOQUE','COMPRAR'],consolidatedRows.map(x=>[x.code,x.eq,x.desc,x.pos,x.need,x.stock,x.buy]))});data.push({name:'RETIRADAS',xml:worksheet('ACOMPANHAMENTO DE RETIRADAS',['PATRIMÔNIO','CÓD-INTERNO','DESCRIÇÃO','POSIÇÃO','NECESSÁRIO','RETIRADO','PENDENTE'],orderedAssets().flatMap(m=>m.items.map(it=>[m.pat,it.code,it.desc,cat[upper(it.code)]?.pos||it.pos,num(it.qty),num(it.taken),Math.max(0,num(it.qty)-num(it.taken))])))});const files=[];const types=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${data.map((x,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`;files.push({name:'[Content_Types].xml',content:types},{name:'_rels/.rels',content:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`});files.push({name:'xl/workbook.xml',content:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView workbookViewId="0"/></bookViews><sheets>${data.map((x,i)=>`<sheet name="${E(x.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},{name:'xl/_rels/workbook.xml.rels',content:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${data.map((x,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${data.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`});files.push({name:'xl/styles.xml',content:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="10"/><name val="Aptos"/></font><font><b/><sz val="10"/><name val="Aptos"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDAE9DF"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF8CA095"/></left><right style="thin"><color rgb="FF8CA095"/></right><top style="thin"><color rgb="FF8CA095"/></top><bottom style="thin"><color rgb="FF8CA095"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`});data.forEach((x,i)=>files.push({name:`xl/worksheets/sheet${i+1}.xml`,content:x.xml}));downloadBlob(zipStore(files),'Planejamento_Revisoes_Serra_Azul.xlsx');toast('Excel gerado com '+data.length+' abas.') }catch(err){console.error(err);alert('Erro ao gerar Excel: '+err.message)}}
+initCloud();
+</script></body></html>
