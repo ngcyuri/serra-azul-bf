@@ -2522,6 +2522,7 @@ body.sa-dark #sa-tire-form-modal .sa-tire-modal-foot{
           <button type="button" class="central-card gray" onclick="openEmpresasFiliaisModal()"><span class="icon"><i data-lucide="building-2"></i></span><span><h3>Empresas e Filiais</h3><p>Consulta de empresas do grupo</p></span></button>
           <button type="button" class="central-card green" onclick="saDDSOpen()"><span class="icon"><i data-lucide="shield-check"></i></span><span><h3>Controle de DDS e DDI</h3><p>Funcionários, registros e histórico</p></span></button>
           <button type="button" class="central-card green" onclick="saAlmOpen()"><span class="icon"><i data-lucide="warehouse"></i></span><span><h3>Almoxarifado</h3><p>Estoque virtual, notas e mercadorias</p></span></button>
+          <button type="button" class="central-card green admin-only" onclick="saRevOpen()"><span class="icon"><i data-lucide="clipboard-list"></i></span><span><h3>Planejamento de Revisões</h3><p>Bens, peças, consolidação e controle de retiradas</p></span></button>
           <button type="button" class="central-card purple admin-only" onclick="openReportsModal()"><span class="icon"><i data-lucide="bar-chart-3"></i></span><span><h3>Relatórios</h3><p>Indicadores e exportações</p></span></button>
           <button type="button" class="central-card gray admin-only" onclick="openAdminModal()"><span class="icon"><i data-lucide="settings-2"></i></span><span><h3>Administração</h3><p>Usuários, fornecedores, meses e configurações</p></span></button>
         </div>
@@ -6277,5 +6278,47 @@ window.addEventListener('message', async function(event){
 })();
 </script>
 <script src="./remessas-arquivos.js?v=20261117-unificado"></script>
+<style>
+#sa-rev-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b121c;color:#f5f7fa;overflow:hidden;box-sizing:border-box}
+#sa-rev-dialog[open]{display:flex;flex-direction:column}#sa-rev-dialog::backdrop{background:#0b121c}
+#sa-rev-dialog .sa-rev-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid #344557;background:#121d29;font:600 13px system-ui,sans-serif}
+#sa-rev-dialog button{background:#1b2b39;color:#edf5fb;border:1px solid #435569;border-radius:9px;padding:8px 14px;cursor:pointer}
+#sa-rev-dialog button:hover{border-color:#00d392}#sa-rev-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#0b121c}
+</style>
+<dialog id="sa-rev-dialog" aria-label="Planejamento de Revisões"><div class="sa-rev-top"><span>Serra Azul BF · Planejamento de Revisões</span><button type="button" onclick="saRevClose()">← Voltar à Central</button></div><iframe id="sa-rev-frame" title="Planejamento de Revisões" allow="clipboard-write"></iframe></dialog>
+<script id="sa-rev-integration">
+(function(){
+ 'use strict';
+ const dialog=document.getElementById('sa-rev-dialog'), frame=document.getElementById('sa-rev-frame');
+ function allowed(){return typeof currentUser!=='undefined' && !!currentUser && typeof currentUserRole!=='undefined' && currentUserRole==='admin' && typeof supabaseClient!=='undefined' && !!supabaseClient;}
+ window.saRevRead=async function(){
+  if(!dialog.open||!allowed())throw Error('Acesso restrito ao administrador da Central.');
+  const {data,error}=await supabaseClient.from('sa_revision_workspace').select('payload,revision').eq('id',1).single();
+  if(error||!data)throw Error('Não foi possível carregar as revisões. Verifique sua sessão e conexão.');
+  return data;
+ };
+ window.saRevWrite=async function(revision,payload){
+  if(!dialog.open||!allowed())throw Error('Sessão encerrada ou sem permissão.');
+  if(!Number.isSafeInteger(Number(revision))||Number(revision)<0)throw Error('Versão inválida.');
+  const {data,error}=await supabaseClient.from('sa_revision_workspace').update({payload}).eq('id',1).eq('revision',revision).select('revision').maybeSingle();
+  if(error)throw Error('Falha no salvamento. Nenhuma confirmação recebida.');
+  if(!data)throw Error('A base foi alterada em outro acesso. Recarregue antes de continuar.');
+  return data;
+ };
+ window.saRevOpen=function(){
+  if(!allowed()){alert('Acesso restrito ao administrador da Central.');return;}
+  if(dialog.open)return;
+  if(document.fullscreenElement && !document.fullscreenElement.contains(dialog))document.fullscreenElement.appendChild(dialog);
+  dialog.showModal();
+  frame.src='planejamento-revisoes.html?v=1';
+ };
+ window.saRevClose=function(){
+  if(!dialog.open)return;
+  try{if(frame.contentWindow?.saRevIsBusy?.()){alert('Aguarde a confirmação do salvamento.');return;}}catch(e){}
+  dialog.close();frame.removeAttribute('src');
+ };
+ dialog.addEventListener('cancel',function(e){e.preventDefault();window.saRevClose();});
+})();
+</script>
 </body></html>
 
