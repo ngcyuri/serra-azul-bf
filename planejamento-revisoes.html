@@ -656,9 +656,9 @@ function printScopedConsolidated(ms,rows,label){
   chunk.push(x);weight+=units;
  }
  if(chunk.length)chunks.push(chunk);
- const names=ms.map(m=>m.pat).join(', ');
+ const names=ms.map(m=>m.pat).join(', '),refs=ms.map(m=>m.pat+' — '+(m.reference||'—')).join(' | ');
  const title='CONSOLIDADO DE PEÇAS — '+label;
- const pages=chunks.map((items,i)=>'<div class="print-sheet"><h1>'+esc(title)+'</h1><div class="print-meta"><span>'+esc(db.project)+' · FOLHA '+(i+1)+' DE '+chunks.length+'</span><span>DATA: ____/____/________</span></div><div class="print-foot" style="margin:0 0 2mm">BENS: '+esc(names)+'</div><table><thead><tr><th>CÓD-INTERNO</th><th>EQUIVALENTE</th><th>DESCRIÇÃO</th><th>POSIÇÃO</th><th>QNTD</th><th>ASSINATURA</th></tr></thead><tbody>'+items.map(x=>'<tr><td>'+esc(x.code)+'</td><td>'+esc(x.eq)+'</td><td>'+esc(x.desc)+'</td><td>'+esc(x.pos)+'</td><td>'+fmt(x.need)+'</td><td class="print-sign"></td></tr>').join('')+'</tbody></table><div class="print-foot">QUANTIDADE TOTAL SOLICITADA SOMENTE DOS BENS SELECIONADOS. ASSINAR A LINHA DA PEÇA ENTREGUE.</div></div>');
+ const pages=chunks.map((items,i)=>'<div class="print-sheet"><h1>'+esc(title)+'</h1><div class="print-meta"><span>'+esc(db.project)+' · FOLHA '+(i+1)+' DE '+chunks.length+'</span><span>DATA: ____/____/________</span></div><div class="print-foot" style="margin:0 0 1mm">BENS: '+esc(names)+'</div><div class="print-foot" style="margin:0 0 2mm">REFERÊNCIAS: '+esc(refs)+'</div><table><thead><tr><th>CÓD-INTERNO</th><th>EQUIVALENTE</th><th>DESCRIÇÃO</th><th>POSIÇÃO</th><th>QNTD</th><th>ASSINATURA</th></tr></thead><tbody>'+items.map(x=>'<tr><td>'+esc(x.code)+'</td><td>'+esc(x.eq)+'</td><td>'+esc(x.desc)+'</td><td>'+esc(x.pos)+'</td><td>'+fmt(x.need)+'</td><td class="print-sign"></td></tr>').join('')+'</tbody></table><div class="print-foot">QUANTIDADE TOTAL SOLICITADA SOMENTE DOS BENS SELECIONADOS. ASSINAR A LINHA DA PEÇA ENTREGUE.</div></div>');
  $('printDoc').innerHTML=pages.join('');
  window.print();
 }
